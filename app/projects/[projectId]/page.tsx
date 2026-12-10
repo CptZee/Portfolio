@@ -9,6 +9,7 @@ import ChipContainer from "@/components/ui/chip-container";
 import CustomTooltip from "@/components/ui/custom-tooltip";
 import { getProject } from "@/lib/projects";
 import { ProjectGallery } from "@/components/projects/project-gallery";
+import { getProjectQuality } from "@/constants/ProjectQuality";
 import { siteConfig } from "@/constants/Site";
 import { cn, formatDateFromObj } from "@/lib/utils";
 import profileImg from "@/public/profile-img.png";
@@ -25,6 +26,9 @@ export default async function Project({ params }: ProjectPageProps) {
     if (!project) {
         redirect("/projects");
     }
+
+    const quality = getProjectQuality(project.id);
+    const hasQuality = Boolean(quality.status || quality.labels.length);
 
     return (
         <article className="container relative max-w-3xl py-6 lg:py-10">
@@ -88,6 +92,31 @@ export default async function Project({ params }: ProjectPageProps) {
                     </Link>
                 </div>
             </div>
+
+            {hasQuality && (
+                <section className="mb-7">
+                    <h2 className="text-sm font-semibold">Quality badges</h2>
+                    <ul className="mt-2 flex flex-wrap items-center gap-2">
+                        {quality.status && (
+                            <li>
+                                <Link href={quality.status.href} target="_blank" rel="noreferrer" className="block rounded-sm focus-visible:ring-2 focus-visible:ring-ring">
+                                    <Image src={quality.status.image} alt={quality.status.label} width={145} height={20} unoptimized className="h-5 w-auto" />
+                                </Link>
+                            </li>
+                        )}
+                        {quality.labels.map(label => (
+                            <li key={label} className="rounded-md border border-border bg-background px-2 py-1 text-xs font-medium">
+                                {label}
+                            </li>
+                        ))}
+                    </ul>
+                    {quality.verifiedOn && (
+                        <p className="mt-2 text-xs text-muted-foreground">
+                            Verified snapshot from <time dateTime={quality.verifiedOn}>{quality.verifiedOn}</time>.
+                        </p>
+                    )}
+                </section>
+            )}
 
             {project.media.length > 0 ? <ProjectGallery key={`${project.id}:${project.media.map(item => item.id).join(",")}`} items={project.media} projectName={project.companyName} /> : <Image
                 src={project.companyLogoImg}
