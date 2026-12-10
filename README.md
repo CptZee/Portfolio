@@ -1,5 +1,7 @@
 # 👋 Aaron James Mission
 
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000)](package.json) [![React 19](https://img.shields.io/badge/React-19-087ea4)](package.json) [![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6)](tsconfig.json) [![Tailwind CSS 3](https://img.shields.io/badge/Tailwind%20CSS-3-0e7490)](tailwind.config.js)
+
 Software Developer from the Philippines specializing in **Game Development**, **Web Development**, and **Business Systems**.
 
 🌐 Portfolio: https://ajmission.dev  
