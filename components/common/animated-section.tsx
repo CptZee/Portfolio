@@ -19,10 +19,10 @@ export const AnimatedSection = ({
     id,
 }: AnimatedSectionProps) => {
     const directionOffset = {
-        up: { y: 50 },
-        down: { y: -50 },
-        left: { x: 50 },
-        right: { x: -50 },
+        up: { y: 12 },
+        down: { y: -12 },
+        left: { x: 12 },
+        right: { x: -12 },
     };
 
     const initialOffset = directionOffset[direction];
@@ -31,9 +31,8 @@ export const AnimatedSection = ({
         <motion.div
             id={id}
             className={className}
-            initial={{ opacity: 0, ...initialOffset }}
+            initial={initialOffset}
             whileInView={{
-                opacity: 1,
                 x: 0,
                 y: 0,
                 transition: {

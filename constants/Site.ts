@@ -5,6 +5,7 @@ export const siteConfig = {
     description:
         "Aaron James Mission - Software Engineer building scalable applications, backend systems, and seamless user experiences.",
     url: "https://ajmission.dev/",
+    resumePath: "/MISSION_AARON_JAMES-RESUME.pdf",
     links: {
         github: "https://github.com/CptZee",
     },

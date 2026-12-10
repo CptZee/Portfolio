@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { SectionLoading } from "@/components/common/page-loading";
 import { FeaturedProjects, ServiceHighlights, FeaturedExperience } from "@/components/home/database-sections";
+import { EngineeringApproach } from "@/components/home/engineering-approach";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,6 +14,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { AnimatedText } from "@/components/common/animated-text";
 import { ClientPageWrapper } from "@/components/common/client-page-wrapper";
 import { pagesConfig } from "@/constants/Pages";
+import { siteConfig } from "@/constants/Site";
 import { Icons } from "@/components/common/icons";
 
 import SkillsCard from "@/components/skill/skills-card";
@@ -60,20 +62,21 @@ export default function Home() {
             </AnimatedText>
             <div className="mt-4 max-w-[42rem] text-center">
               <p className="leading-normal text-muted-foreground text-sm sm:text-base">
-                Software Engineer building scalable applications, backend systems, and seamless user experiences.
+                Software Engineer specializing in backend development, full-stack web applications, and C#. Experienced in building enterprise systems, managing cloud infrastructure, and developing commercial games. Passionate about creating reliable, scalable, and maintainable software solutions.
               </p>
             </div>
 
             <div className="flex flex-col mt-10 items-center justify-center sm:flex-row sm:space-x-4 gap-3">
               <AnimatedText delay={0.6}>
-                <Link
-                  href={"/resume"}
+                <a
+                  href={siteConfig.resumePath}
                   target="_blank"
+                  rel="noopener noreferrer"
                   className={cn(buttonVariants({ size: "lg" }))}
                   aria-label="View resume"
                 >
                   <Icons.post className="w-4 h-4 mr-2" /> Resume
-                </Link>
+                </a>
               </AnimatedText>
               <AnimatedText delay={0.8}>
                 <Link
@@ -130,9 +133,11 @@ export default function Home() {
         </AnimatedText>
       </AnimatedSection>
 
+      <EngineeringApproach />
+
       <AnimatedSection
         direction="up"
-        className="container space-y-6 py-10 my-14"
+        className="container space-y-6 bg-muted py-10 my-14"
         id="services"
       >
         <div className="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
@@ -144,7 +149,6 @@ export default function Home() {
           </AnimatedText>
         </div>
         <Suspense fallback={<SectionLoading label="Loading service packages" />}><ServiceHighlights /></Suspense>
-        <p className="text-center text-sm leading-6 text-muted-foreground">Prices are in PHP. Final quotes depend on scope; domain, hosting, and ongoing costs are separate.</p>
         <div className="flex justify-center">
           <Link href="/services#project-brief" className={cn(buttonVariants({ size: "lg" }))}>
             Let&apos;s discuss your project <Icons.arrowRight aria-hidden="true" className="ml-2 h-4 w-4" />

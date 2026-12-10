@@ -25,9 +25,8 @@ const norican = Norican({
 
 // Animation variants for the navigation items
 const navItemVariants = {
-    hidden: { opacity: 0, y: -20 },
+    hidden: { y: -8 },
     visible: (i: number) => ({
-        opacity: 1,
         y: 0,
         transition: {
             delay: 0.1 * i,
@@ -49,8 +48,8 @@ export function MainNav({ items, children }: MainNavProps) {
     return (
         <div className="flex gap-6 md:gap-10">
             <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ scale: 0.97 }}
+                animate={{ scale: 1 }}
                 transition={{ duration: 0.5 }}
             >
                 <Link href="/" className="hidden items-center space-x-2 md:flex">

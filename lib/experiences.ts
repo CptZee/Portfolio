@@ -13,6 +13,11 @@ const experienceSchema = z.object({
     companyUrl: z.string().url().optional(), logo: z.string().optional(),
 });
 
+const experienceLogos: Readonly<Record<string, string | undefined>> = {
+    cmd: "/experience/cmd-studios.png",
+    gem: "/experience/gem-code-it.png",
+};
+
 // Request-scoped deduplication for the detail page and its metadata.
 export const getExperiences = cache(async (): Promise<ExperienceInterface[]> => {
     const sql = getDatabase();
@@ -22,6 +27,7 @@ export const getExperiences = cache(async (): Promise<ExperienceInterface[]> => 
             location: row.location, startDate: row.start_date, endDate: row.end_date ?? "Present",
             description: row.description_paragraphs, achievements: row.achievements, skills: row.skills,
             companyUrl: row.company_url ?? undefined, logo: row.logo_asset ?? undefined });
-        return { ...parsed, logo: parsed.logo ? resolveAsset(parsed.logo) : undefined } as ExperienceInterface;
+        const logo = Object.hasOwn(experienceLogos, parsed.id) ? experienceLogos[parsed.id] : parsed.logo;
+        return { ...parsed, logo: logo ? resolveAsset(logo) : undefined } as ExperienceInterface;
     });
 });

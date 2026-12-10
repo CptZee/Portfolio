@@ -47,7 +47,6 @@ export interface Service {
     name: string;
     tagline: string;
     category: string;
-    price: number;
     timeline: string;
     features: string[];
     example?: string;

@@ -1,116 +1,118 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
 
-import { AnimatedSection } from "@/components/common/animated-section";
 import { Icons } from "@/components/common/icons";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import type { ExperienceInterface } from "@/types/portfolio";
 
-// Helper function to extract year from date
-const getYearFromDate = (date: Date): string => {
-    return new Date(date).getFullYear().toString();
-};
+const monthFormat = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+});
 
-// Helper function to get duration text
-const getDurationText = (
-    startDate: Date,
-    endDate: Date | "Present"
-): string => {
-    const startYear = getYearFromDate(startDate);
-    const endYear =
-        typeof endDate === "string" ? "Present" : getYearFromDate(endDate);
-    return `${startYear} - ${endYear}`;
-};
+interface CareerEvent {
+    date: Date;
+    kind: "start" | "end";
+    experience: ExperienceInterface;
+}
 
 interface TimelineProps {
     experiences: ExperienceInterface[];
 }
 
-const Timeline: React.FC<TimelineProps> = ({ experiences }) => {
-    // Sort experiences by date (most recent first)
-    const sortedExperiences = [...experiences].sort((a, b) => {
-        const dateA = a.endDate === "Present" ? new Date() : a.endDate;
-        const dateB = b.endDate === "Present" ? new Date() : b.endDate;
-        return dateB.getTime() - dateA.getTime();
-    });
+export default function Timeline({ experiences }: TimelineProps) {
+    const events = experiences.flatMap((experience): CareerEvent[] => {
+        const start: CareerEvent = { experience, date: experience.startDate, kind: "start" };
+        return experience.endDate === "Present"
+            ? [start]
+            : [start, { experience, date: experience.endDate, kind: "end" }];
+    }).sort((a, b) => b.date.getTime() - a.date.getTime()
+        || Number(b.kind === "end") - Number(a.kind === "end")
+        || a.experience.id.localeCompare(b.experience.id));
 
     return (
-        <div className="space-y-4">
-            {sortedExperiences.map((experience, index) => (
-                <AnimatedSection
-                    key={experience.id}
-                    delay={0.1 * (index + 1)}
-                    direction="up"
-                >
-                    <div className="w-full p-4 sm:p-6 bg-background border border-border rounded-lg transition-all duration-300">
-                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                            <div className="flex items-start gap-4 flex-1 min-w-0">
-                                {experience.logo && (
-                                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-lg border-2 border-border overflow-hidden bg-white flex-shrink-0">
+        <ol aria-label="Career timeline" className="ml-2">
+            {events.map(({ experience, date, kind }) => {
+                const started = kind === "start";
+                const ongoing = started && experience.endDate === "Present";
+                return (
+                    <li
+                        key={`${experience.id}-${kind}`}
+                        className="relative pb-5 pl-5 last:pb-0 before:absolute before:inset-y-0 before:left-0 before:w-px before:bg-border last:before:bottom-auto last:before:h-3 sm:grid sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-8 sm:pl-0 sm:before:left-32"
+                    >
+                        <span aria-hidden="true" className={cn(
+                            "absolute -left-1.5 top-1 size-3 rounded-full border-2 border-background bg-primary sm:left-[7.625rem]",
+                            ongoing && "ring-2 ring-primary/40"
+                        )} />
+                        <time
+                            dateTime={date.toISOString().slice(0, 7)}
+                            className="mb-2 block text-sm font-medium text-muted-foreground sm:mb-0 sm:text-right"
+                        >
+                            {monthFormat.format(date)}
+                        </time>
+                        <div className={cn(
+                            "min-w-0 rounded-lg border border-border bg-background p-4 sm:p-5",
+                            ongoing && "border-primary/60 bg-primary/5"
+                        )}>
+                            <div className="flex items-start gap-3 sm:gap-4">
+                                {started && experience.logo && (
+                                    <div className="size-12 shrink-0 overflow-hidden rounded-lg border-2 border-border bg-white sm:size-14">
                                         <Image
                                             src={experience.logo}
-                                            alt={experience.company}
-                                            width={64}
-                                            height={64}
-                                            className="w-full h-full object-contain p-2"
+                                            alt=""
+                                            width={56}
+                                            height={56}
+                                            className="size-full object-contain p-2"
                                         />
                                     </div>
                                 )}
-                                <div className="flex-1 min-w-0">
-                                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                                        <h3 className="text-lg sm:text-xl font-bold text-foreground">
-                                            {experience.position}
-                                        </h3>
-                                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs sm:text-sm font-medium bg-primary/10 text-primary border border-primary/20 w-fit">
-                                            {getDurationText(
-                                                experience.startDate,
-                                                experience.endDate
-                                            )}
-                                        </span>
-                                    </div>
-                                    <div className="flex items-center gap-2 mb-1">
-                                        <span className="text-sm font-medium text-muted-foreground">
-                                            {experience.company}
-                                        </span>
-                                        {experience.companyUrl && (
+                                <div className="min-w-0 flex-1">
+                                    <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
+                                        {started ? "Started role" : "Ended role"}
+                                        {ongoing && (
+                                            <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 font-semibold text-primary">
+                                                Ongoing
+                                            </span>
+                                        )}
+                                    </p>
+                                    <h3 className="mt-1 text-base font-bold text-foreground sm:text-lg">
+                                        {experience.position}
+                                    </h3>
+                                    <p className="mt-1 text-sm text-muted-foreground">
+                                        {started && experience.companyUrl ? (
                                             <a
                                                 href={experience.companyUrl}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="text-muted-foreground hover:text-foreground transition-colors"
+                                                className="inline-flex items-center gap-1.5 hover:text-foreground"
                                             >
-                                                <Icons.externalLink className="w-4 h-4" />
+                                                {experience.company}
+                                                <Icons.externalLink aria-hidden="true" className="size-3.5" />
                                             </a>
-                                        )}
-                                    </div>
-                                    <p className="text-sm text-muted-foreground mb-2">
-                                        {experience.location}
+                                        ) : experience.company}
                                     </p>
-                                    <p className="text-sm text-muted-foreground line-clamp-2">
-                                        {experience.description[0]}
-                                    </p>
+                                    {started && (
+                                        <>
+                                            {experience.location && <p className="mt-1 text-sm text-muted-foreground">{experience.location}</p>}
+                                            {experience.description[0] && (
+                                                <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{experience.description[0]}</p>
+                                            )}
+                                            <Button variant="outline" size="sm" className="mt-3 rounded-lg" asChild>
+                                                <Link href={`/experience/${experience.id}`} aria-label={`View details for ${experience.position} at ${experience.company}`}>
+                                                    View Details
+                                                    <Icons.chevronRight aria-hidden="true" className="ml-2 size-4" />
+                                                </Link>
+                                            </Button>
+                                        </>
+                                    )}
                                 </div>
                             </div>
-                            <Button
-                                variant="outline"
-                                size="sm"
-                                className="rounded-lg w-full sm:w-auto"
-                                asChild
-                            >
-                                <Link href={`/experience/${experience.id}`}>
-                                    View Details
-                                    <Icons.chevronRight className="ml-2 h-4 w-4" />
-                                </Link>
-                            </Button>
                         </div>
-                    </div>
-                </AnimatedSection>
-            ))}
-        </div>
+                    </li>
+                );
+            })}
+        </ol>
     );
-};
-
-export default Timeline;
+}

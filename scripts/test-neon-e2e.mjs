@@ -102,6 +102,7 @@ try {
     assert.equal(home.status(), 200);
     assert.equal(await page.locator("h5").first().textContent(), "Fallen Tear: The Ascension");
     assert.equal(await page.locator("#services article").count(), 3);
+    assert.equal(await page.locator("#projects + #engineering article a[href^='/projects/']").count(), 6);
     assert.deepEqual(errors, []);
     console.log("PASS Homepage: database flagship and three service category highlights render; no browser runtime errors.");
 
@@ -138,10 +139,11 @@ try {
     ]);
     await page.reload({ waitUntil: "networkidle" });
     await page.getByRole("heading", { name: serviceTitle, exact: true }).waitFor();
-    await page.locator(`article[id="${id}"]`).getByRole("button", { name: "Request this package" }).click();
+    await page.locator(`article[id="${id}"]`).getByRole("button", { name: "Inquire about this package" }).click();
     assert.equal(await page.locator("#service").inputValue(), id);
-    assert.ok((await page.locator(`article[id="${id}"]`).textContent()).includes("4,321"));
-    console.log("PASS Services: new database-only package renders with price and can be selected for an inquiry.");
+    assert.doesNotMatch(await page.locator(`article[id="${id}"]`).textContent(), /4,321|Starting at/i);
+    assert.equal(await page.locator(`#service option[value="${id}"]`).textContent(), serviceTitle);
+    console.log("PASS Services: a published package can be selected for an inquiry and its stored price is hidden.");
 
     const experienceDetail = await page.goto(`${origin}/experience/${id}`, { waitUntil: "networkidle" });
     assert.equal(experienceDetail.status(), 200);
@@ -151,9 +153,9 @@ try {
     await page.getByRole("heading", { name: experienceTitle, exact: true }).waitFor();
     await page.goto(origin, { waitUntil: "networkidle" });
     assert.equal(await page.getByRole("heading", { name: serviceTitle, exact: true }).count(), 0);
-    assert.ok((await page.locator("#services article").first().textContent()).includes("4,321"));
+    assert.doesNotMatch(await page.locator("#services").textContent(), /4,321|Starting at/i);
     await page.getByRole("heading", { name: experienceTitle, exact: true }).waitFor();
-    console.log("PASS Database edits: new experience content and category starting price appear on homepage without rebuilding.");
+    console.log("PASS Database edits: new experience content appears on the homepage without rebuilding.");
     await sql.transaction([
         sql`UPDATE portfolio_experiences SET published = false WHERE id = ${id}`,
         sql`UPDATE portfolio_services SET published = false WHERE id = ${id}`,

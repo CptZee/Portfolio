@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { formatServicePrice } from "@/lib/service-content";
 import type { Service } from "@/types/portfolio";
 import { inquiryText, serviceEmail, serviceInquirySchema } from "@/lib/service-inquiry";
 
@@ -81,15 +80,14 @@ export function ServiceStorefront({ services }: { services: readonly Service[] }
                                 <h3 className="font-heading text-2xl">{item.name}</h3>
                                 <p className="mt-2 min-h-12 text-sm leading-6 text-muted-foreground">{item.tagline}</p>
                                 <div className="my-6 border-y border-border py-5">
-                                    <p className="text-xs uppercase tracking-widest text-muted-foreground">Starting at</p>
-                                    <p className="mt-1 font-heading text-4xl">{formatServicePrice(item.price)}</p>
+                                    <p className="text-xs uppercase tracking-widest text-muted-foreground">Estimated timeline</p>
                                     <p className="mt-2 text-sm text-muted-foreground">{item.timeline}</p>
                                 </div>
                                 <ul className="mb-6 flex-1 space-y-3 text-sm">
                                     {item.features.map(feature => <li key={feature} className="flex gap-3"><Check aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" /><span>{feature}</span></li>)}
                                 </ul>
                                 {item.example && <Link href={item.example} className="mb-5 text-sm underline underline-offset-4">{item.exampleLabel || "View example"}</Link>}
-                                <Button type="button" className="w-full" onClick={() => choose(item.id)}>Request this package <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                                <Button type="button" className="w-full" onClick={() => choose(item.id)}>Inquire about this package <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" /></Button>
                             </div>
                         </article>
                     );
@@ -97,7 +95,6 @@ export function ServiceStorefront({ services }: { services: readonly Service[] }
                 </div>
                 </section>)}
             </section>
-            <p className="!mt-5 max-w-3xl text-sm leading-6 text-muted-foreground">Starting prices are in Philippine pesos. Final pricing and delivery dates depend on your brief and content readiness. Domain, hosting, paid assets, ongoing maintenance, payment-provider fees, and app store or platform fees are quoted separately. Custom artwork, multiplayer, and additional backend integrations are scoped separately.</p>
             <section className="grid gap-8 rounded-2xl border border-border bg-muted/40 p-6 md:grid-cols-3 md:p-8" aria-label="How it works">
                 {[ ["01", "Share your idea", "Pick a package and tell me what you have in mind."], ["02", "Agree on the details", "We'll confirm the scope, timeline, quote, and payment schedule before work begins."], ["03", "Build, refine, launch", "Review the design, share your feedback, and get your project ready to make its debut."] ].map(([step, title, text]) => <div key={step}><p className="text-sm text-muted-foreground">{step}</p><h2 className="mt-2 font-heading text-xl">{title}</h2><p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p></div>)}
             </section>
@@ -106,11 +103,11 @@ export function ServiceStorefront({ services }: { services: readonly Service[] }
                     <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Your idea starts here</p>
                     <h2 className="mt-4 font-heading text-4xl">Tell me what you want to build.</h2>
                     <p className="mt-4 leading-7 text-muted-foreground">A surprise for someone special? Your first online shop, game, or mobile app? Share a few details and we can figure out the right fit together.</p>
-                    <p className="mt-4 text-sm leading-6 text-muted-foreground">Send your brief through your email app. I'll confirm availability and a final quote with you before any work or payment.</p>
+                    <p className="mt-4 text-sm leading-6 text-muted-foreground">Send your brief through your email app. I&apos;ll confirm availability and a final quote with you before any work or payment.</p>
                     <a className="mt-6 inline-flex items-center gap-2 text-sm underline underline-offset-4" href={`mailto:${serviceEmail}`}><Mail className="h-4 w-4" />{serviceEmail}</a>
                 </div>
                 <form onSubmit={submit} className="space-y-5 rounded-2xl border border-border p-6 sm:p-8">
-                    <div className="space-y-2"><Label htmlFor="service">Your package</Label><select ref={selectRef} id="service" value={selected} onChange={e => { setSelected(e.target.value); setResult(null); }} className="flex h-11 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{services.map(item => <option key={item.id} value={item.id}>{item.name} — from {formatServicePrice(item.price)}</option>)}</select></div>
+                    <div className="space-y-2"><Label htmlFor="service">Your package</Label><select ref={selectRef} id="service" value={selected} onChange={e => { setSelected(e.target.value); setResult(null); }} className="flex h-11 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{services.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></div>
                     <div className="grid gap-5 sm:grid-cols-2">
                         <div className="space-y-2"><Label htmlFor="inquiry-name">Name</Label><Input id="inquiry-name" autoComplete="name" value={name} onChange={e => setName(e.target.value)} required minLength={2} maxLength={100} placeholder="Your name" /></div>
                         <div className="space-y-2"><Label htmlFor="inquiry-email">Email</Label><Input id="inquiry-email" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required maxLength={254} placeholder="you@example.com" /></div>
