@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { getExperiences } from "@/lib/experiences";
 import { connection } from "next/server";
 import { pagesConfig } from "@/constants/Pages";
-import { siteConfig } from "@/constants/Site";
 import { Suspense } from "react";
 import { SectionLoading } from "@/components/common/page-loading";
 
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
         "work experience",
     ],
     alternates: {
-        canonical: `${siteConfig.url}/experience`,
+        canonical: "/experience",
     },
 };
 

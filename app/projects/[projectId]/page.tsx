@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Code, FileText } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,7 +9,6 @@ import ProjectDescription from "@/components/projects/project-description";
 import { EngineeringDecisionCarousel } from "@/components/projects/engineering-decision-carousel";
 import { buttonVariants } from "@/components/ui/button";
 import ChipContainer from "@/components/ui/chip-container";
-import CustomTooltip from "@/components/ui/custom-tooltip";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getProject } from "@/lib/projects";
 import { ProjectGallery } from "@/components/projects/project-gallery";
@@ -18,6 +18,7 @@ import { getProjectEngineeringEvidence } from "@/constants/ProjectEngineeringEvi
 import { getProjectMilestones } from "@/constants/ProjectMilestones";
 import { getProjectQuality } from "@/constants/ProjectQuality";
 import { getProjectDecision, getTechnologyDecisions } from "@/constants/ProjectDecisions";
+import { projectCaseStudies, projectDestinations } from "@/constants/ProjectCaseStudies";
 import { siteConfig } from "@/constants/Site";
 import { cn, formatDateFromObj } from "@/lib/utils";
 import profileImg from "@/public/profile-img.png";
@@ -42,7 +43,21 @@ interface ProjectPageProps {
     }>;
 }
 
-export default async function Project({ params }: ProjectPageProps) {
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+    const { projectId } = await params;
+    const project = await getProject(projectId);
+    if (!project) return { title: "Project not found", robots: { index: false } };
+
+    return {
+        title: project.companyName,
+        description: project.shortDescription,
+        alternates: { canonical: new URL(`/projects/${project.id}`, siteConfig.url) },
+    };
+}
+
+export default async function Project({ params, searchParams }: ProjectPageProps & {
+    searchParams: Promise<{ tab?: string | string[] }>;
+}) {
     const { projectId } = await params;
     const project = await getProject(projectId);
     if (!project) {
@@ -53,14 +68,18 @@ export default async function Project({ params }: ProjectPageProps) {
     const architecture = getProjectArchitecture(project.id);
     const technologies = architecture?.technologies ?? project.techStack;
     const tags = [...new Set([...project.category, ...technologies])];
-    const evidence = getProjectEngineeringEvidence(project.githubLink);
+    const destinations = projectDestinations[project.id];
+    const repository = destinations?.repository ?? project.githubLink;
+    const demo = destinations?.demo ?? (project.websiteLink && { href: project.websiteLink, label: "Visit project site" });
+    const caseStudy = projectCaseStudies[project.id];
+    const evidence = getProjectEngineeringEvidence(repository);
     const quality = getProjectQuality(project.id);
     const decision = getProjectDecision(project.id);
     const technologyDecisions = getTechnologyDecisions(project.id, technologies);
     const hasQuality = Boolean(quality.status || quality.labels.length);
     const showTimeline = project.id !== "fallen-tear";
-    const showTechnical = project.id !== "fallen-tear"
-        && Boolean(architecture || decision || practices.length || evidence || project.githubLink || hasQuality);
+    const showTechnical = Boolean(architecture || caseStudy || decision || practices.length || evidence || repository || hasQuality);
+    const initialTab = showTechnical && (await searchParams).tab === "technical" ? "technical" : "description";
     const tabCount = 1 + Number(Boolean(highlight)) + Number(showTechnical) + Number(showTimeline);
     const startDate = project.startDate.toISOString().slice(0, 10);
     const endDate = project.endDate.toISOString().slice(0, 10);
@@ -85,25 +104,21 @@ export default async function Project({ params }: ProjectPageProps) {
                 >
                     {formatDateFromObj(project.startDate)}
                 </time>
-                <h1 className="flex items-center justify-between mt-2 font-heading text-4xl leading-tight lg:text-5xl">
-                    {project.companyName}
-                    <div className="flex items-center">
-                        {project.githubLink && (
-                            <CustomTooltip text="Link to the source code.">
-                                <Link href={project.githubLink} target="_blank">
-                                    <Icons.gitHub className="w-6 ml-4 text-muted-foreground hover:text-foreground" />
-                                </Link>
-                            </CustomTooltip>
+                <h1 className="mt-2 font-heading text-4xl leading-tight lg:text-5xl">{project.companyName}</h1>
+                {(repository || demo) && (
+                    <div className="my-4 flex flex-wrap gap-2">
+                        {repository && (
+                            <Link href={repository} target="_blank" rel="noreferrer" aria-label={`View ${project.companyName} repository on GitHub`} className={buttonVariants({ variant: "outline", size: "sm" })}>
+                                <Icons.gitHub aria-hidden="true" className="mr-2 size-4" /> GitHub
+                            </Link>
                         )}
-                        {project.websiteLink && (
-                            <CustomTooltip text="Please note that some project links may be temporarily unavailable.">
-                                <Link href={project.websiteLink} target="_blank">
-                                    <Icons.externalLink className="w-6 ml-4 text-muted-foreground hover:text-foreground " />
-                                </Link>
-                            </CustomTooltip>
+                        {demo && (
+                            <Link href={demo.href} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size: "sm" })}>
+                                <Icons.externalLink aria-hidden="true" className="mr-2 size-4" /> {demo.label}
+                            </Link>
                         )}
                     </div>
-                </h1>
+                )}
                 <ChipContainer textArr={tags} />
                 {project.badges.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{project.badges.map(badge => <span key={badge} className="rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">{badge}</span>)}</div>}
                 <div className="mt-4 flex space-x-4">
@@ -113,7 +128,7 @@ export default async function Project({ params }: ProjectPageProps) {
                     >
                         <Image
                             src={profileImg}
-                            alt={"naman"}
+                            alt=""
                             width={42}
                             height={42}
                             className="rounded-full bg-background"
@@ -138,7 +153,7 @@ export default async function Project({ params }: ProjectPageProps) {
                 priority
             />}
 
-            <Tabs key={project.id} defaultValue="description" className="mb-7 min-w-0 rounded-lg border border-border bg-card">
+            <Tabs key={project.id} defaultValue={initialTab} className="mb-7 min-w-0 rounded-lg border border-border bg-card">
                 <TabsList
                     aria-label="Project details"
                     className={cn(
@@ -185,11 +200,6 @@ export default async function Project({ params }: ProjectPageProps) {
                                     </li>
                                 ))}
                             </ul>
-                            {quality.verifiedOn && (
-                                <p className="mt-2 text-xs text-muted-foreground">
-                                    Verified snapshot from <time dateTime={quality.verifiedOn}>{timelineDateFormat.format(new Date(quality.verifiedOn))}</time>.
-                                </p>
-                            )}
                         </section>
                     )}
                     {architecture && (
@@ -218,6 +228,20 @@ export default async function Project({ params }: ProjectPageProps) {
                                 ))}
                             </ol>
                         </figure>
+                    )}
+
+                    {caseStudy && (
+                        <section className="mt-6 border-t border-border pt-5">
+                            <h2 className="font-heading text-xl">Engineering case study</h2>
+                            <dl className="mt-4 space-y-4 text-sm leading-relaxed">
+                                {caseStudy.notes.map(({ title, detail }) => (
+                                    <div key={title}>
+                                        <dt className="font-semibold">{title}</dt>
+                                        <dd className="mt-1 text-muted-foreground">{detail}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </section>
                     )}
 
                     {decision && (
@@ -262,20 +286,12 @@ export default async function Project({ params }: ProjectPageProps) {
                         </section>
                     )}
 
-                    {(evidence || project.githubLink) && (
+                    {(evidence || caseStudy?.evidence.length) ? (
                         <section className="mt-5 border-t border-border pt-5">
                             <h3 className="text-sm font-semibold">Technical evidence</h3>
                             {evidence && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{evidence.summary}</p>}
                             <ul className="mt-3 flex flex-wrap gap-2">
-                                {project.githubLink && (
-                                    <li>
-                                        <Link href={project.githubLink} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2 bg-transparent")}>
-                                            <Icons.gitHub aria-hidden="true" className="size-4" />
-                                            Source code
-                                        </Link>
-                                    </li>
-                                )}
-                                {evidence?.links.map(({ label, href }) => (
+                                {[...(caseStudy?.evidence ?? []), ...(evidence?.links ?? [])].map(({ label, href }) => (
                                     <li key={href}>
                                         <Link href={href} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2 bg-transparent")}>
                                             <FileText aria-hidden="true" className="size-4" />
@@ -285,7 +301,7 @@ export default async function Project({ params }: ProjectPageProps) {
                                 ))}
                             </ul>
                         </section>
-                    )}
+                    ) : null}
                 </TabsContent>}
                 {showTimeline && (
                     <TabsContent value="timeline" className="m-0 p-5 sm:p-6">
@@ -340,7 +356,7 @@ export default async function Project({ params }: ProjectPageProps) {
                                     <Image
                                         src={img}
                                         key={ind}
-                                        alt={img}
+                                        alt={`${page.title} screenshot ${ind + 1}`}
                                         width={720}
                                         height={405}
                                         className="my-4 rounded-md border bg-muted transition-colors"

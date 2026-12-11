@@ -6,42 +6,42 @@ const competencies = [
     title: "Software Architecture",
     description: "Separate the interface, workflow rules, and data storage so each layer can evolve independently.",
     project: "CHED Document Tracking",
-    href: "/projects/ched",
+    href: "/projects/ched?tab=technical",
     icon: Layers,
   },
   {
     title: "Automated Testing",
     description: "Use regression tests to catch stale prices, invalid quantities, and inconsistent stock updates.",
     project: "Seller’s Notebook",
-    href: "/projects/sellers-notebook",
+    href: "/projects/sellers-notebook?tab=technical",
     icon: FlaskConical,
   },
   {
     title: "Security & Reliability",
     description: "Validate public submissions and use a shared rate limiter to handle repeated requests across server instances.",
     project: "My Little Surprises",
-    href: "/projects/surprises",
+    href: "/projects/surprises?tab=technical",
     icon: ShieldCheck,
   },
   {
     title: "Continuous Integration",
     description: "Run build, lint, and type checks through GitHub Actions to catch issues early.",
     project: "My Little Surprises",
-    href: "/projects/surprises",
+    href: "/projects/surprises?tab=technical",
     icon: GitBranch,
   },
   {
     title: "Performance",
     description: "Monitor hosted game servers and automate resource allocation across containerized instances.",
     project: "Game Server Hosting",
-    href: "/projects/hosting",
+    href: "/projects/hosting?tab=technical",
     icon: Gauge,
   },
   {
     title: "Technical Documentation",
     description: "Document how authentication, rooms, and match state fit together with architecture diagrams and decision notes.",
     project: "Heartfleet",
-    href: "/projects/heartfleet",
+    href: "/projects/heartfleet?tab=technical",
     icon: BookOpen,
   },
 ] as const;
@@ -54,12 +54,11 @@ export function EngineeringApproach() {
       className="container my-14 space-y-8 py-10"
     >
       <div className="mx-auto max-w-[48rem] space-y-3 text-center">
-        <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">My development approach</p>
         <h2 id="engineering-heading" className="font-heading text-3xl leading-tight md:text-5xl">
-          Engineering Beyond Functionality
+          Engineering Practices
         </h2>
         <p className="leading-7 text-muted-foreground">
-          I build software with maintainability, reliability, security, and long-term scalability in mind.
+          See how I handle data integrity, testing, access control, and deployment in specific projects.
         </p>
       </div>
       <div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2">

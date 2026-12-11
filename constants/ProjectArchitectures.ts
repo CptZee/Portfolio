@@ -23,8 +23,8 @@ const projectArchitectures: Readonly<Record<string, ProjectArchitecture | undefi
         technologies: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Upstash Redis"],
     },
     heartfleet: {
-        stages: ["Next.js and React game client", "Player sign-in and room management", "Multiplayer game sessions"],
-        branches: ["Supabase PostgreSQL game state", "Heartbeat prompts and responses"],
+        stages: ["Next.js and React game client", "Next.js session and room-membership checks", "PostgreSQL game functions"],
+        branches: ["Rooms, fleets, and turns", "Hearts and Heartbeat transitions"],
     },
     hosting: {
         stages: ["Pterodactyl Panel", "Wings on Linux", "Isolated Docker game servers"],

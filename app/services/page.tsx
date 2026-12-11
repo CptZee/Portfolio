@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { SectionLoading } from "@/components/common/page-loading";
 
 export const metadata: Metadata = {
+    alternates: { canonical: "/services" },
     title: "Services",
     description: "Websites, ecommerce stores, games, and mobile apps built by Aaron James Mission. Explore development packages and request a quote.",
 };

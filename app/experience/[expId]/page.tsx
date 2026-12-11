@@ -49,9 +49,9 @@ export async function generateMetadata({
 
     return {
         title: `${experience.position} at ${experience.company} | Experience`,
-        description: `Detailed information about my role as ${experience.position} at ${experience.company}.`,
+        description: experience.description[0] || `${experience.position} at ${experience.company}.`,
         alternates: {
-            canonical: `${siteConfig.url}/experience/${expId}`,
+            canonical: new URL(`/experience/${expId}`, siteConfig.url),
         },
     };
 }
@@ -157,7 +157,7 @@ export default async function ExperienceDetailPage({
                                             <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg border-2 border-border overflow-hidden bg-white flex-shrink-0">
                                                 <Image
                                                     src={experience.logo}
-                                                    alt={experience.company}
+                                                    alt=""
                                                     width={80}
                                                     height={80}
                                                     className="w-full h-full object-contain p-2"

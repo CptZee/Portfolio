@@ -39,7 +39,7 @@ const technologyDecisions: Readonly<Record<string, Readonly<Record<string, strin
         React: "Use interactive views for the game board, room controls, and Heartbeat prompts.",
         "Next.js": "Keep the browser game and its application routes together so room and match flows share one web app.",
         PostgreSQL: "Store rooms and game sessions as persistent records so players can refer to the same match state.",
-        Supabase: "Use managed authentication and database access to connect signed-in players with their multiplayer sessions.",
+        Supabase: "Use Supabase PostgreSQL through a server-only database client and check application sessions before accessing multiplayer records.",
         Vercel: "Use a web host for the Next.js client so players can reach a match through their browser.",
     },
     hosting: {

@@ -30,10 +30,9 @@ export function getProjectQuality(projectId: string) {
         href: workflowUrl,
         image: `${workflowUrl}/badge.svg?branch=${workflow.branch}`,
     };
-    const snapshot = projectId === "sellers-notebook" ? {
-        verifiedOn: "2026-12-11",
-        labels: ["Build · Passed", "Quality gate · Passed", "TypeScript · Strict", "License · Free Use 1.0"],
-    } : undefined;
+    const labels = projectId === "sellers-notebook"
+        ? ["TypeScript · Strict", "License · Free Use 1.0"]
+        : workflow?.badges ?? [];
 
-    return { status, labels: snapshot?.labels ?? workflow?.badges ?? [], verifiedOn: snapshot?.verifiedOn };
+    return { status, labels };
 }

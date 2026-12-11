@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { getDatabase } from "@/lib/database";
 import { decodeProjects, projectColumns, type ProjectRow, type ProjectPageRow, type ProjectMediaRow } from "@/lib/project-content";
 import { sealProjectQuery } from "@/lib/project-realtime";
@@ -12,7 +13,7 @@ export function projectStorageBase() {
     return process.env.AWS_ENDPOINT_URL_S3 ? `${process.env.AWS_ENDPOINT_URL_S3.replace(/\/$/, "")}/assets` : "";
 }
 
-export async function getProject(id: string) {
+export const getProject = cache(async (id: string) => {
     const sql = getDatabase();
     const [rows, pages, media] = await Promise.all([
         sql.query(`SELECT ${projectColumns} FROM portfolio_projects WHERE id = $1 AND published = true`, [id]),
@@ -20,7 +21,7 @@ export async function getProject(id: string) {
         sql`SELECT m.id::text AS id, m.project_id, m.media_type, m.asset_url, m.poster_asset, m.alt_text, m.caption FROM portfolio_project_media m JOIN portfolio_projects project ON project.id = m.project_id WHERE project.published = true AND project.id = ${id} AND m.published = true ORDER BY m.sort_order, m.id`,
     ]);
     return decodeProjects(rows as ProjectRow[], projectStorageBase(), pages as ProjectPageRow[], media as ProjectMediaRow[])[0] ?? null;
-}
+});
 
 export async function getProjectFeed() {
     const [rows, sealedQuery] = await Promise.all([getProjectRows(), sealProjectQuery()]);

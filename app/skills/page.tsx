@@ -6,6 +6,7 @@ import { pagesConfig } from "@/constants/Pages";
 import { skills } from "@/constants/Skills";
 
 export const metadata: Metadata = {
+    alternates: { canonical: "/skills" },
     title: pagesConfig.skills.metadata.title,
     description: pagesConfig.skills.metadata.description,
 };

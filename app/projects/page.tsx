@@ -9,6 +9,7 @@ import { Suspense } from "react";
 import { SectionLoading } from "@/components/common/page-loading";
 
 export const metadata: Metadata = {
+    alternates: { canonical: "/projects" },
     title: pagesConfig.projects.metadata.title,
     description: pagesConfig.projects.metadata.description,
 };

@@ -42,10 +42,8 @@ export const metadata = {
     shortcut: siteConfig.logoIcon,
     apple: siteConfig.logoIcon,
   },
-  manifest: `${siteConfig.url}/site.webmanifest`,
-  alternates: {
-    canonical: siteConfig.url,
-  },
+  metadataBase: new URL(siteConfig.url),
+  manifest: "/manifest.webmanifest",
   robots: {
     index: true,
     follow: true,
@@ -102,8 +100,12 @@ export default function RootLayout({
               </div>
             </header>
             <main className="container flex-1">{children}</main>
-            <Analytics />
-            <SpeedInsights />
+            {process.env.VERCEL === "1" && (
+              <>
+                <Analytics />
+                <SpeedInsights />
+              </>
+            )}
             <SiteFooter />
           </div>
         </ThemeProvider>

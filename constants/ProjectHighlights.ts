@@ -20,7 +20,7 @@ export const projectHighlights: Readonly<Record<string, ProjectHighlight | undef
         engineeringPractices: [
             "Used PostgreSQL transactions for related writes and revision checks to detect stale edits.",
             "Scoped business records and private attachments to authenticated owners, with live synchronization across signed-in devices.",
-            "Provided a public sample notebook with fictional data so visitors can try workflows without accessing private records.",
+            "Published a preview with fictional data so visitors can review the workspace before signing in.",
         ],
     },
     surprises: {
@@ -33,7 +33,7 @@ export const projectHighlights: Readonly<Record<string, ProjectHighlight | undef
     },
     heartfleet: {
         specialization: "Multiplayer game sessions with Next.js and Supabase",
-        accomplishment: "Designed multiplayer sessions for 30–45 minutes of play.",
+        accomplishment: "Built two-player room and match flows that combine turn-based combat with Heartbeat prompts.",
         engineeringPractices: [
             "Used authenticated players, managed rooms, and database-backed game sessions to organize multiplayer state.",
         ],

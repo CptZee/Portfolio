@@ -5,6 +5,7 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { pagesConfig } from "@/constants/Pages";
 
 export const metadata: Metadata = {
+    alternates: { canonical: "/contact" },
     title: pagesConfig.contact.metadata.title,
     description: pagesConfig.contact.metadata.description,
 };
