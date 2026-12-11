@@ -5,6 +5,15 @@ interface RepositoryEvidence {
 }
 
 const evidenceByRepository = {
+    heartfleet: {
+        commit: "990030889f37fa526a5cc2aec371e16ac0a23a70",
+        summary: "Heartfleet uses server-side session checks and PostgreSQL game rules, with multiplayer regression tests for match play.",
+        links: [
+            ["Session handling", "lib/auth/session.ts"],
+            ["Game rules and schema", "supabase/migrations/20261029102450_remote_schema.sql"],
+            ["Multiplayer regression suite", "tests/e2e/match-gameplay.spec.ts"],
+        ],
+    },
     "sellers-notebook": {
         commit: "a1dc8dd154b93535bc43b000dfe41d343eff838c",
         summary: "Seller’s Notebook rejects stale order lookups and keeps related changes together when committing notebook updates.",

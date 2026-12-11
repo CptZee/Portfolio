@@ -64,7 +64,7 @@ Verification on December 11, 2026 used local production builds on the portfolio 
 
 | Repository | Checks passed | Coverage |
 | --- | --- | --- |
-| Portfolio | Production build and type check, loading and navigation, project filters, media showcases, and 390px/1440px responsive checks | Browser checks covered homepage order, case-study navigation, canonical tags, and horizontal overflow |
+| Portfolio | Production build and type check, loading and navigation, project filters, media showcases, and 390px/1440px responsive checks | Browser checks covered homepage order, technical overview navigation, canonical tags, and horizontal overflow |
 | Seller’s Notebook | Stylelint, type check, 204 Node tests, fixture-backed public API integration, production build, and 2 Chromium smoke tests | 98.31% line and 91.49% branch coverage for the JavaScript modules measured |
 | Heartfleet | Scoped ESLint, type check, 3 fleet unit tests, production build, and 2 Chromium and HTTP smoke tests | 69.60% line and 90.00% branch coverage for the fleet module |
 

@@ -37,7 +37,13 @@ try {
         for (const id of ["sellers-notebook", "heartfleet"]) {
             const path = `/projects/${id}`;
             await page.goto(new URL(`${path}?tab=technical`, origin).href);
-            await page.getByRole("heading", { name: "Engineering case study" }).waitFor();
+            const choices = page.getByRole("region", { name: "Technology choices" });
+            await choices.waitFor();
+            const technology = choices.getByRole("combobox", { name: "Choose a technology" });
+            await technology.selectOption({ label: "React" });
+            await choices.getByRole("heading", { name: "React", exact: true }).waitFor();
+            assert.equal(await technology.getByRole("option", { name: /case study/i }).count(), 0);
+            assert.equal(await page.getByRole("heading", { name: /case study/i }).count(), 0);
             await page.getByText("Technical architecture", { exact: true }).waitFor();
             await page.getByRole("heading", { name: "Technical evidence" }).waitFor();
             assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), `https://ajmission.dev${path}`);
@@ -46,7 +52,7 @@ try {
 
         assert.deepEqual(errors, []);
         await page.close();
-        console.log(`PASS ${viewport.width}px: homepage order, single project feed, case study links, canonical tags and no horizontal overflow.`);
+        console.log(`PASS ${viewport.width}px: homepage order, single project feed, technology choices, canonical tags and no horizontal overflow.`);
     }
 } finally {
     await browser.close();

@@ -17,8 +17,8 @@ import { getProjectArchitecture } from "@/constants/ProjectArchitectures";
 import { getProjectEngineeringEvidence } from "@/constants/ProjectEngineeringEvidence";
 import { getProjectMilestones } from "@/constants/ProjectMilestones";
 import { getProjectQuality } from "@/constants/ProjectQuality";
-import { getProjectDecision, getTechnologyDecisions } from "@/constants/ProjectDecisions";
-import { projectCaseStudies, projectDestinations } from "@/constants/ProjectCaseStudies";
+import { getTechnologyDecisions } from "@/constants/ProjectDecisions";
+import { projectDestinations } from "@/constants/ProjectDestinations";
 import { siteConfig } from "@/constants/Site";
 import { cn, formatDateFromObj } from "@/lib/utils";
 import profileImg from "@/public/profile-img.png";
@@ -71,15 +71,13 @@ export default async function Project({ params, searchParams }: ProjectPageProps
     const destinations = projectDestinations[project.id];
     const repository = destinations?.repository ?? project.githubLink;
     const demo = destinations?.demo ?? (project.websiteLink && { href: project.websiteLink, label: "Visit project site" });
-    const caseStudy = projectCaseStudies[project.id];
     const evidence = getProjectEngineeringEvidence(repository);
     const quality = getProjectQuality(project.id);
-    const decision = getProjectDecision(project.id);
     const technologyDecisions = getTechnologyDecisions(project.id, technologies);
     const hasQuality = Boolean(quality.status || quality.labels.length);
     const showTimeline = project.id !== "fallen-tear";
     const showTechnical = project.id !== "fallen-tear"
-        && Boolean(architecture || caseStudy || decision || practices.length || evidence || repository || hasQuality);
+        && Boolean(architecture || technologyDecisions.length || practices.length || evidence || repository || hasQuality);
     const initialTab = showTechnical && (await searchParams).tab === "technical" ? "technical" : "description";
     const tabCount = 1 + Number(Boolean(highlight)) + Number(showTechnical) + Number(showTimeline);
     const startDate = project.startDate.toISOString().slice(0, 10);
@@ -231,46 +229,8 @@ export default async function Project({ params, searchParams }: ProjectPageProps
                         </figure>
                     )}
 
-                    {caseStudy && (
-                        <section className="mt-6 border-t border-border pt-5">
-                            <h2 className="font-heading text-xl">Engineering case study</h2>
-                            <dl className="mt-4 space-y-4 text-sm leading-relaxed">
-                                {caseStudy.notes.map(({ title, detail }) => (
-                                    <div key={title}>
-                                        <dt className="font-semibold">{title}</dt>
-                                        <dd className="mt-1 text-muted-foreground">{detail}</dd>
-                                    </div>
-                                ))}
-                            </dl>
-                        </section>
-                    )}
-
-                    {decision && (
-                        <EngineeringDecisionCarousel decisions={technologyDecisions} overview={<>
-                            <h3 className="font-semibold">{decision.title}</h3>
-                            <dl className="mt-4 space-y-4 text-sm leading-relaxed">
-                                <div>
-                                    <dt className="font-semibold">Problem</dt>
-                                    <dd className="mt-1 text-muted-foreground">{decision.problem}</dd>
-                                </div>
-                                <div>
-                                    <dt className="font-semibold">Decision</dt>
-                                    <dd className="mt-1 text-muted-foreground">{decision.decision}</dd>
-                                </div>
-                                <div>
-                                    <dt className="font-semibold">Implementation</dt>
-                                    <dd className="mt-1 text-muted-foreground">
-                                        <ul className="list-disc space-y-1 pl-5">
-                                            {decision.implementation.map(detail => <li key={detail}>{detail}</li>)}
-                                        </ul>
-                                    </dd>
-                                </div>
-                                <div>
-                                    <dt className="font-semibold">Verification</dt>
-                                    <dd className="mt-1 text-muted-foreground">{decision.verification}</dd>
-                                </div>
-                            </dl>
-                        </>} />
+                    {technologyDecisions.length > 0 && (
+                        <EngineeringDecisionCarousel decisions={technologyDecisions} />
                     )}
 
                     {practices.length > 0 && (
@@ -287,12 +247,12 @@ export default async function Project({ params, searchParams }: ProjectPageProps
                         </section>
                     )}
 
-                    {(evidence || caseStudy?.evidence.length) ? (
+                    {evidence && (
                         <section className="mt-5 border-t border-border pt-5">
                             <h3 className="text-sm font-semibold">Technical evidence</h3>
-                            {evidence && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{evidence.summary}</p>}
+                            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{evidence.summary}</p>
                             <ul className="mt-3 flex flex-wrap gap-2">
-                                {[...(caseStudy?.evidence ?? []), ...(evidence?.links ?? [])].map(({ label, href }) => (
+                                {evidence.links.map(({ label, href }) => (
                                     <li key={href}>
                                         <Link href={href} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2 bg-transparent")}>
                                             <FileText aria-hidden="true" className="size-4" />
@@ -302,7 +262,7 @@ export default async function Project({ params, searchParams }: ProjectPageProps
                                 ))}
                             </ul>
                         </section>
-                    ) : null}
+                    )}
                 </TabsContent>}
                 {showTimeline && (
                     <TabsContent value="timeline" className="m-0 p-5 sm:p-6">
