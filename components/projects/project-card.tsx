@@ -30,7 +30,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 <Image
                     className="rounded-lg border border-border object-cover"
                     src={project.companyLogoImg}
-                    alt="img"
+                    alt=""
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
                 />
@@ -39,9 +39,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 {project.badges.length > 0 && <div className="flex flex-wrap gap-2">{project.badges.map(badge => (
                     <span key={badge} className={`w-fit rounded-full px-3 py-1 text-xs font-medium ${project.isFlagship ? "bg-primary text-primary-foreground" : "border border-border bg-muted text-muted-foreground"}`}>{badge}</span>
                 ))}</div>}
-                <h5 className="text-2xl font-bold tracking-tight text-foreground">
+                <h3 className="text-2xl font-bold tracking-tight text-foreground">
                     {project.companyName}
-                </h5>
+                </h3>
                 <p className="line-clamp-3 font-normal text-muted-foreground">
                     {project.shortDescription}
                 </p>
@@ -62,12 +62,12 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 <div className="flex gap-2 flex-wrap">
                     <ChipContainer textArr={project.category} />
                 </div>
-                <Link href={`/projects/${project.id}`} className="mt-auto">
-                    <Button variant={"default"} className="mt-2 w-full sm:w-auto">
-                        Read more
-                        <Icons.chevronRight className="w-4 ml-1" />
-                    </Button>
-                </Link>
+                <Button asChild className="mt-auto h-auto min-h-10 w-full whitespace-normal text-center sm:w-fit">
+                    <Link href={`/projects/${project.id}`}>
+                        Explore {project.companyName}
+                        <Icons.chevronRight aria-hidden="true" className="ml-1 w-4" />
+                    </Link>
+                </Button>
             </div>
             <div className="absolute bottom-4 right-4 p-3 rounded-full bg-background border border-border hidden md:block">
                 {project.type === "Personal" ? (

@@ -36,7 +36,7 @@ export function ResponsiveTabs({
     const activeItem = items.find((item) => item.value === activeTab);
 
     return (
-        <div className={cn("w-full", className)}>
+        <Tabs value={activeTab} onValueChange={setActiveTab} className={cn("w-full", className)}>
             {/* Mobile: Dropdown */}
             <div className="md:hidden mb-4">
                 <DropdownMenu>
@@ -63,26 +63,18 @@ export function ResponsiveTabs({
                 </DropdownMenu>
             </div>
 
-            {/* Desktop: Tabs */}
-            <div className="hidden md:block">
-                <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-                    <TabsList className="grid w-full grid-cols-3">
-                        {items.map((item) => (
-                            <TabsTrigger key={item.value} value={item.value}>
-                                {item.label}
-                            </TabsTrigger>
-                        ))}
-                    </TabsList>
-                    {items.map((item) => (
-                        <TabsContent key={item.value} value={item.value}>
-                            {item.content}
-                        </TabsContent>
-                    ))}
-                </Tabs>
-            </div>
-
-            {/* Mobile: Content */}
-            <div className="md:hidden">{activeItem?.content}</div>
-        </div>
+            <TabsList className="hidden h-auto w-full grid-flow-col auto-cols-fr md:grid">
+                {items.map((item) => (
+                    <TabsTrigger key={item.value} value={item.value} className="whitespace-normal">
+                        {item.label}
+                    </TabsTrigger>
+                ))}
+            </TabsList>
+            {items.map((item) => (
+                <TabsContent key={item.value} value={item.value}>
+                    {item.content}
+                </TabsContent>
+            ))}
+        </Tabs>
     );
 }

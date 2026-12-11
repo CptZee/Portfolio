@@ -1,8 +1,11 @@
 "use client";
 
-import { GridScan } from "../ui/gridscan";
+import dynamic from "next/dynamic";
+import { useReducedMotion } from "framer-motion";
 import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
+
+const GridScan = dynamic(() => import("../ui/gridscan").then(module => module.GridScan), { ssr: false });
 
 const subscribe = () => () => {};
 
@@ -10,15 +13,13 @@ export function AnimatedHero() {
     const { resolvedTheme } = useTheme();
     const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
-    if (!mounted) return null;
+    const reduceMotion = useReducedMotion();
+    if (!mounted || reduceMotion) return null;
 
     if (resolvedTheme === "light" || resolvedTheme === "retro"
         || resolvedTheme === "paper"
     ) {
-        return (
-            <>
-            </>
-        );
+        return null;
     }
 
     return (

@@ -33,7 +33,7 @@ export async function ServiceHighlights() {
                 <category.icon aria-hidden="true" className="h-8 w-8 text-muted-foreground" strokeWidth={1.5} />
                 <h3 className="mt-4 font-heading text-2xl">{category.title}</h3>
                 <p className="mt-3 flex-1 text-sm leading-6 text-muted-foreground">{category.description}</p>
-                <Link href={`/services#${category.id}`} aria-label={`Explore ${category.title} packages`} className={cn(buttonVariants({ variant: "outline" }), "mt-6 w-full")}>
+                <Link href={`/services#${category.id}`} aria-label={`Explore packages for ${category.title.toLowerCase()}`} className={cn(buttonVariants({ variant: "outline" }), "mt-6 w-full")}>
                   Explore packages <Icons.arrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
                 </Link>
               </article>

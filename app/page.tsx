@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 import { featuredSkills } from "@/constants/Skills";
 import { AnimatedSection } from "@/components/common/animated-section";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { AnimatedText } from "@/components/common/animated-text";
 import { ClientPageWrapper } from "@/components/common/client-page-wrapper";
 import { pagesConfig } from "@/constants/Pages";
@@ -22,9 +22,10 @@ import profileImg from "@/public/profile-img.png";
 import { AnimatedHero } from "@/components/common/animated-hero";
 
 export const metadata: Metadata = {
+    alternates: { canonical: "/" },
   title: `${pagesConfig.home.metadata.title}`,
   description:
-    "Aaron James R. Mission - Software Engineer building scalable applications, backend systems, and seamless user experiences.",
+    "Aaron James R. Mission builds backend systems, full-stack web applications, and C# gameplay systems.",
 };
 
 export default function Home() {
@@ -41,7 +42,7 @@ export default function Home() {
               src={profileImg}
               height={100}
               width={100}
-              sizes="100vw"
+              sizes="(max-width: 480px) 60vw, 256px"
               className="bg-primary rounded-full mb-0 h-auto md:mb-2 w-[60%] max-w-[16rem] border-8 border-primary"
               alt="Aaron James R. Mission - Software Engineer"
               priority
@@ -54,7 +55,7 @@ export default function Home() {
               Aaron James R. Mission
             </AnimatedText>
             <AnimatedText
-              as="h3"
+              as="p"
               delay={0.4}
               className="font-heading text-base sm:text-xl md:text-xl lg:text-2xl"
             >
@@ -62,7 +63,7 @@ export default function Home() {
             </AnimatedText>
             <div className="mt-4 max-w-[42rem] text-center">
               <p className="leading-normal text-muted-foreground text-sm sm:text-base">
-                Software Engineer specializing in backend development, full-stack web applications, and C#. Experienced in building enterprise systems, managing cloud infrastructure, and developing commercial games. Passionate about creating reliable, scalable, and maintainable software solutions.
+                I build backend systems and full-stack web applications, and develop gameplay systems in C# and Unity. My work spans enterprise workflows, seller tools with PostgreSQL, and quest progression for a commercial game.
               </p>
             </div>
 
@@ -73,14 +74,13 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={cn(buttonVariants({ size: "lg" }))}
-                  aria-label="View resume"
                 >
                   <Icons.post className="w-4 h-4 mr-2" /> Resume
                 </a>
               </AnimatedText>
               <AnimatedText delay={0.8}>
                 <Link
-                  href={"/services"}
+                  href="#projects"
                   rel="noreferrer"
                   className={cn(
                     buttonVariants({
@@ -88,9 +88,8 @@ export default function Home() {
                       size: "lg",
                     })
                   )}
-                  aria-label="Explore website services"
                 >
-                  <Icons.contact className="w-4 h-4 mr-2" /> Work with me
+                  <Icons.chevronDown aria-hidden="true" className="w-4 h-4 mr-2" /> Flagship projects
                 </Link>
               </AnimatedText>
             </div>
@@ -111,7 +110,7 @@ export default function Home() {
             as="h2"
             className="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl"
           >
-            {pagesConfig.projects.title}
+            Flagship Projects
           </AnimatedText>
           <AnimatedText
             as="p"
@@ -125,10 +124,36 @@ export default function Home() {
           <Suspense fallback={<SectionLoading label="Loading projects" />}><FeaturedProjects /></Suspense>
         </div>
         <AnimatedText delay={0.4} className="flex justify-center">
-          <Link href="/projects">
-            <Button variant={"outline"} className="rounded-xl">
-              <Icons.chevronDown className="mr-2 h-4 w-4" /> View All
-            </Button>
+          <Link href="/projects" className={cn(buttonVariants({ variant: "outline" }), "rounded-xl")}>
+            <Icons.arrowRight aria-hidden="true" className="mr-2 h-4 w-4" /> View all projects
+          </Link>
+        </AnimatedText>
+      </AnimatedSection>
+
+      <AnimatedSection
+        direction="up"
+        className="container space-y-6 py-10 my-14"
+        id="experience"
+      >
+        <div className="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
+          <AnimatedText
+            as="h2"
+            className="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl"
+          >
+            {pagesConfig.experience.title}
+          </AnimatedText>
+          <AnimatedText
+            as="p"
+            delay={0.2}
+            className="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7"
+          >
+            {pagesConfig.experience.description}
+          </AnimatedText>
+        </div>
+        <Suspense fallback={<SectionLoading label="Loading experience" variant="timeline" />}><FeaturedExperience /></Suspense>
+        <AnimatedText delay={0.4} className="flex justify-center">
+          <Link href="/experience" className={cn(buttonVariants({ variant: "outline" }), "rounded-xl")}>
+            <Icons.arrowRight aria-hidden="true" className="mr-2 h-4 w-4" /> View all experience
           </Link>
         </AnimatedText>
       </AnimatedSection>
@@ -158,36 +183,6 @@ export default function Home() {
 
       <AnimatedSection
         direction="up"
-        className="container space-y-6 py-10 my-14"
-        id="experience"
-      >
-        <div className="mx-auto flex max-w-[58rem] flex-col items-center space-y-4 text-center">
-          <AnimatedText
-            as="h2"
-            className="font-heading text-3xl leading-[1.1] sm:text-3xl md:text-6xl"
-          >
-            {pagesConfig.experience.title}
-          </AnimatedText>
-          <AnimatedText
-            as="p"
-            delay={0.2}
-            className="max-w-[85%] leading-normal text-muted-foreground sm:text-lg sm:leading-7"
-          >
-            {pagesConfig.experience.description}
-          </AnimatedText>
-        </div>
-        <Suspense fallback={<SectionLoading label="Loading experience" variant="timeline" />}><FeaturedExperience /></Suspense>
-        <AnimatedText delay={0.4} className="flex justify-center">
-          <Link href="/experience">
-            <Button variant={"outline"} className="rounded-xl">
-              <Icons.chevronDown className="mr-2 h-4 w-4" /> View All
-            </Button>
-          </Link>
-        </AnimatedText>
-      </AnimatedSection>
-
-      <AnimatedSection
-        direction="up"
         className="container space-y-6 bg-muted py-10 my-14"
         id="skills"
       >
@@ -208,10 +203,8 @@ export default function Home() {
         </div>
         <SkillsCard skills={featuredSkills} />
         <AnimatedText delay={0.4} className="flex justify-center">
-          <Link href="/skills">
-            <Button variant={"outline"} className="rounded-xl">
-              <Icons.chevronDown className="mr-2 h-4 w-4" /> View All
-            </Button>
+          <Link href="/skills" className={cn(buttonVariants({ variant: "outline" }), "rounded-xl")}>
+            <Icons.arrowRight aria-hidden="true" className="mr-2 h-4 w-4" /> View all skills
           </Link>
         </AnimatedText>
       </AnimatedSection>

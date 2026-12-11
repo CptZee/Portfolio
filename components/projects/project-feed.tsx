@@ -7,6 +7,8 @@ import { decodeProjects, type ProjectRow } from "@/lib/project-content";
 import ProjectCard from "@/components/projects/project-card";
 import { ResponsiveTabs } from "@/components/ui/responsive-tabs";
 
+const homepageProjects = ["fallen-tear", "sellers-notebook", "heartfleet"];
+
 export interface ProjectFeedProps {
     rows: ProjectRow[];
     storageBase: string;
@@ -18,7 +20,13 @@ export interface ProjectFeedProps {
 function Cards({ rows, storageBase, featured }: Pick<ProjectFeedProps, "rows" | "storageBase" | "featured">) {
     const [category, setCategory] = useState("all");
     const categoryId = useId();
-    const projects = decodeProjects(rows, storageBase);
+    const decoded = decodeProjects(rows, storageBase);
+    const projects = featured
+        ? [
+            ...homepageProjects.flatMap(id => decoded.filter(project => project.id === id)),
+            ...decoded.filter(project => !homepageProjects.includes(project.id)),
+        ]
+        : decoded;
     const categories = [...new Set(projects.flatMap(project => project.category))].sort();
     const activeCategory = categories.includes(category as typeof categories[number]) ? category : "all";
     const grid = (type?: string) => {

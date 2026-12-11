@@ -36,7 +36,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({ experience }) => {
                     <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg border-2 border-border overflow-hidden bg-white flex-shrink-0">
                         <Image
                             src={experience.logo}
-                            alt={experience.company}
+                            alt=""
                             width={48}
                             height={48}
                             className="w-full h-full object-contain p-2"
@@ -52,11 +52,12 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({ experience }) => {
                             {experience.companyUrl && (
                                 <a
                                     href={experience.companyUrl}
+                                    aria-label={`Visit ${experience.company} website`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-muted-foreground hover:text-foreground transition-colors flex-shrink-0 mt-0.5 sm:mt-0"
                                 >
-                                    <Icons.externalLink className="w-4 h-4" />
+                                    <Icons.externalLink aria-hidden="true" className="w-4 h-4" />
                                 </a>
                             )}
                         </div>
@@ -99,7 +100,7 @@ const ExperienceCard: React.FC<ExperienceCardProps> = ({ experience }) => {
                     asChild
                 >
                     <Link href={`/experience/${experience.id}`}>
-                        View Details
+                        Role at {experience.company}
                         <Icons.chevronRight className="ml-2 h-4 w-4" />
                     </Link>
                 </Button>

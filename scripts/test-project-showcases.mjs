@@ -17,10 +17,10 @@ try {
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto("http://localhost:3000/projects", { waitUntil: "networkidle" });
-    assert.deepEqual((await page.locator("h5:visible").allTextContents()).slice(0, 2), ["Fallen Tear: The Ascension", "Seller's Notebook"]);
+    assert.deepEqual((await page.locator("h3:visible").allTextContents()).slice(0, 2), ["Fallen Tear: The Ascension", "Seller's Notebook"]);
     await page.getByRole("tab", { name: "Personal", exact: true }).click();
-    assert.equal(await page.locator("h5:visible").first().textContent(), "Seller's Notebook");
-    assert.ok((await page.locator("h5:visible").first().locator("xpath=../..").textContent()).includes("Flagship · Personal project"));
+    assert.equal(await page.locator("h3:visible").first().textContent(), "Seller's Notebook");
+    assert.ok((await page.locator("h3:visible").first().locator("xpath=../..").textContent()).includes("Flagship · Personal project"));
     console.log("PASS flagship ordering: Fallen Tear first overall; Seller's Notebook first among personal projects, with database badges.");
 
     await page.goto("http://localhost:3000/projects/sellers-notebook", { waitUntil: "networkidle" });
@@ -62,14 +62,15 @@ try {
 
     await page.goto("http://localhost:3000/projects/heartfleet", { waitUntil: "networkidle" });
     await page.getByRole("heading", { name: "Heartfleet", exact: true }).waitFor();
-    assert.equal(await page.getByRole("heading", { name: "Project showcase", exact: true }).count(), 0);
-    await page.getByRole("img", { name: "Heartfleet", exact: true }).evaluate(img => img.decode());
+    const heartfleetGallery = page.getByRole("region", { name: "Heartfleet media gallery" });
+    await heartfleetGallery.waitFor();
+    assert.ok(await heartfleetGallery.getByRole("button", { name: /^Show (image|video):/ }).count() > 0);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("http://localhost:3000/projects/sellers-notebook", { waitUntil: "networkidle" });
     await page.getByRole("heading", { name: "Project showcase", exact: true }).waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     assert.deepEqual(errors, []);
-    console.log("PASS legacy cover fallback and mobile gallery layout; no browser runtime errors.");
+    console.log("PASS Heartfleet showcase and mobile gallery layout; no browser runtime errors.");
 } finally {
     if (browser) await browser.close();
     if (server.exitCode === null) {

@@ -24,8 +24,8 @@ try {
     await page.goto("http://localhost:3000/projects", { waitUntil: "networkidle" });
     const filter = page.getByLabel("Category", { exact: true });
     const expected = (category, type) => rows.filter(row => (!category || row.categories.includes(category)) && (!type || row.project_type === type)).map(row => row.company_name).sort();
-    const actual = async () => (await page.locator("h5:visible").allTextContents()).sort();
-    assert.equal(await page.locator("h5:visible").first().textContent(), "Fallen Tear: The Ascension");
+    const actual = async () => (await page.locator("h3:visible").allTextContents()).sort();
+    assert.equal(await page.locator("h3:visible").first().textContent(), "Fallen Tear: The Ascension");
     await filter.selectOption("Game Dev");
     assert.deepEqual(await actual(), expected("Game Dev"));
     await page.getByRole("tab", { name: "Personal", exact: true }).click();
@@ -50,7 +50,7 @@ try {
     console.log("PASS mobile: category selection and Personal dropdown work together without overflow.");
     await page.goto("http://localhost:3000/", { waitUntil: "networkidle" });
     assert.equal(await page.getByLabel("Category", { exact: true }).count(), 0);
-    assert.equal(await page.locator("#projects h5").count(), 3);
+    assert.equal(await page.locator("#projects h3").count(), 3);
     assert.deepEqual(errors, []);
     console.log("PASS homepage: featured cards unchanged; no browser runtime errors.");
 } finally {
