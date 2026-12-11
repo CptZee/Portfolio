@@ -1,15 +1,8 @@
 import { Icons } from "@/components/common/icons";
 
-interface SocialInterface {
-    name: string;
-    username: string;
-    icon: any;
-    link: string;
-}
-
-export const SocialLinks: SocialInterface[] = [
+export const SocialLinks = [
     {
-        name: "Github",
+        name: "GitHub",
         username: "@CptZee",
         icon: Icons.gitHub,
         link: "https://github.com/CptZee",

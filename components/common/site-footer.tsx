@@ -14,6 +14,7 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
                     <CustomTooltip icon={item.icon} text={item.username} key={ind}>
                         <Link
                             href={item.link}
+                            aria-label={`${item.name} · ${item.username}`}
                             target="_blank"
                             className={cn(
                                 buttonVariants({
@@ -23,7 +24,7 @@ export function SiteFooter({ className }: React.HTMLAttributes<HTMLElement>) {
                                 "h-10 w-10 p-2"
                             )}
                         >
-                            <item.icon className="h-5 w-5" />
+                            <item.icon aria-hidden="true" className="h-5 w-5" />
                         </Link>
                     </CustomTooltip>
                 ))}

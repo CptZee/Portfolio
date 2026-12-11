@@ -1,6 +1,5 @@
 'use client'
 
-import * as faceapi from 'face-api.js';
 import { BloomEffect, ChromaticAberrationEffect, EffectComposer, EffectPass, RenderPass } from 'postprocessing';
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -682,9 +681,12 @@ export const GridScan: React.FC<GridScanProps> = ({
     }, [enableGyro, uiFaceActive]);
 
     useEffect(() => {
+        if (!enableWebcam) return;
         let canceled = false;
         const load = async () => {
             try {
+                const faceapi = await import('face-api.js');
+                if (canceled) return;
                 await Promise.all([
                     faceapi.nets.tinyFaceDetector.loadFromUri(modelsPath),
                     faceapi.nets.faceLandmark68TinyNet.loadFromUri(modelsPath)
@@ -698,7 +700,7 @@ export const GridScan: React.FC<GridScanProps> = ({
         return () => {
             canceled = true;
         };
-    }, [modelsPath]);
+    }, [enableWebcam, modelsPath]);
 
     useEffect(() => {
         let stop = false;
@@ -709,11 +711,18 @@ export const GridScan: React.FC<GridScanProps> = ({
             const video = videoRef.current;
             if (!video) return;
 
+            let faceapi: typeof import('face-api.js');
             try {
+                faceapi = await import('face-api.js');
+                if (stop) return;
                 const stream = await navigator.mediaDevices.getUserMedia({
                     video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
                     audio: false
                 });
+                if (stop) {
+                    stream.getTracks().forEach(track => track.stop());
+                    return;
+                }
                 video.srcObject = stream;
                 await video.play();
             } catch {
