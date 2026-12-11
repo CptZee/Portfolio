@@ -78,7 +78,8 @@ export default async function Project({ params, searchParams }: ProjectPageProps
     const technologyDecisions = getTechnologyDecisions(project.id, technologies);
     const hasQuality = Boolean(quality.status || quality.labels.length);
     const showTimeline = project.id !== "fallen-tear";
-    const showTechnical = Boolean(architecture || caseStudy || decision || practices.length || evidence || repository || hasQuality);
+    const showTechnical = project.id !== "fallen-tear"
+        && Boolean(architecture || caseStudy || decision || practices.length || evidence || repository || hasQuality);
     const initialTab = showTechnical && (await searchParams).tab === "technical" ? "technical" : "description";
     const tabCount = 1 + Number(Boolean(highlight)) + Number(showTechnical) + Number(showTimeline);
     const startDate = project.startDate.toISOString().slice(0, 10);

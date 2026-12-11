@@ -29,7 +29,12 @@ try {
         assert.equal(await count.count(), 1);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
 
-        for (const id of ["fallen-tear", "sellers-notebook", "heartfleet"]) {
+        await page.goto(new URL("/projects/fallen-tear?tab=technical", origin).href);
+        await page.getByRole("heading", { name: "Fallen Tear: The Ascension", exact: true }).waitFor();
+        assert.equal(await page.getByRole("tab", { name: "Technical Overview" }).count(), 0);
+        await page.getByRole("tab", { name: "Description", selected: true }).waitFor();
+
+        for (const id of ["sellers-notebook", "heartfleet"]) {
             const path = `/projects/${id}`;
             await page.goto(new URL(`${path}?tab=technical`, origin).href);
             await page.getByRole("heading", { name: "Engineering case study" }).waitFor();
