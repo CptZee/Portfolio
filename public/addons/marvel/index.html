@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marvel Movie Guide · Cielata</title>
+<style>
+body{background:#101116;color:#fafafa;font:16px/1.6 system-ui;max-width:720px;margin:auto;padding:6vw}
+strong{color:#ff7077;letter-spacing:.16em;font-size:.8rem}
+h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1;margin:.35em 0}
+p,details,small{color:#bec1cb}
+button,select,input{font:inherit;accent-color:#ee3642}
+button,select,#url{padding:.6em;border:0;border-radius:6px;color:white;background:#272930;cursor:pointer}
+button{background:#bd1c32;font-weight:bold}
+#url{width:100%;box-sizing:border-box;margin-bottom:.6em}
+section{display:flex;gap:1em;align-items:center;flex-wrap:wrap;margin:2em 0 1em}
+li{border-bottom:1px solid #30323a;padding:.65em}
+li::marker{color:#9497a3}
+small{float:right;margin-left:1em}
+</style>
+<strong>CIELATA / FEATURED</strong>
+<h1>Marvel Movie Guide</h1>
+<p>Follow the MCU, the X-Men and three generations of Spider-Man. For a first watch, choose release date. Chronological order mixes separate universes by approximate story year and can reveal twists early.</p>
+<p>Paste this HTTPS link into Cielata → Add-ons. Open the installed guide and select one of its four lists.</p>
+<input id="url" readonly aria-label="Manifest URL">
+<button id="copy">Copy manifest link</button>
+<section>
+<select aria-label="Watch order" id="order"><option value="release">Release date</option><option value="timeline">Chronological</option></select>
+<label><input type="checkbox" id="skip"> Essentials only</label>
+<span id="count" aria-live="polite"></span>
+</section>
+<details><summary>What does Essentials skip? (spoilers)</summary>
+<p>Days of Future Past changes the future seen in The Last Stand. Essentials skips The Last Stand, its aftermath in The Wolverine and the older origin story X-Men Origins: Wolverine. It keeps X-Men and X2 for character introductions.</p>
+<p>Dark Phoenix, The New Mutants and Eternals are optional side stories for this route. These are editorial picks. You’ll miss some character history and callbacks.</p></details>
+<ol id="movies"></ol>
+<script>
+const get = id => document.getElementById(id);
+const url = get('url');
+url.value = new URL('manifest.json', location.href).href;
+get('copy').onclick = async () => {
+  url.select();
+  try { await navigator.clipboard.writeText(url.value); get('copy').textContent = 'Copied'; }
+  catch { get('copy').textContent = 'Select and copy the link above'; }
+};
+let request = 0;
+async function show() {
+  const current = ++request;
+  const key = get('order').value + (get('skip').checked ? '-essentials' : '');
+  try {
+    const {metas} = await (await fetch('catalog/movie/' + key + '.json')).json();
+    if (current !== request) return;
+    get('count').textContent = metas.length + ' films';
+    get('movies').replaceChildren(...metas.map(movie => {
+      const item = document.createElement('li');
+      const year = document.createElement('small');
+      year.textContent = movie.releaseInfo;
+      item.append(year, movie.name);
+      return item;
+    }));
+  } catch {
+    if (current === request) {
+      get('movies').replaceChildren();
+      get('count').textContent = 'Preview unavailable. Serve this folder over HTTPS.';
+    }
+  }
+}
+get('order').onchange = get('skip').onchange = show;
+show();
+</script>
+</html>

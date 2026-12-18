@@ -1,0 +1,34 @@
+{
+  "id": "dev.ajmission.cielata.marvel",
+  "version": "1.0.0",
+  "name": "Featured · Marvel Movie Guide",
+  "description": "MCU, X-Men and Spider-Man. Essentials skips selected side stories and superseded X-Men events. Chronological uses approximate story years across separate universes and may spoil later releases.",
+  "resources": [
+    "catalog"
+  ],
+  "types": [
+    "movie"
+  ],
+  "catalogs": [
+    {
+      "id": "release",
+      "type": "movie",
+      "name": "Release date · Full"
+    },
+    {
+      "id": "release-essentials",
+      "type": "movie",
+      "name": "Release date · Essentials"
+    },
+    {
+      "id": "timeline",
+      "type": "movie",
+      "name": "Chronological · Full"
+    },
+    {
+      "id": "timeline-essentials",
+      "type": "movie",
+      "name": "Chronological · Essentials"
+    }
+  ]
+}
