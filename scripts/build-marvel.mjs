@@ -73,6 +73,7 @@ const rows = `
       releaseInfo: date.slice(0, 4),
       released: new Date(date.replace(/(....)(..)(..)/, "$1-$2-$3")).toISOString(),
       poster: `https://images.metahub.space/poster/medium/${id}/img`,
+      background: `https://images.metahub.space/background/medium/${id}/img`,
     },
   };
 });
@@ -98,7 +99,7 @@ for (const [key, label] of [["release", "Release date"], ["timeline", "Chronolog
 }
 save("manifest.json", {
   id: "dev.ajmission.cielata.marvel",
-  version: "1.0.0",
+  version: "1.0.1",
   name: "Featured · Marvel Movie Guide",
   description: "MCU, X-Men and Spider-Man. Essentials skips selected side stories and superseded X-Men events. Chronological uses approximate story years across separate universes and may spoil later releases.",
   resources: ["catalog"], types: ["movie"], catalogs,
