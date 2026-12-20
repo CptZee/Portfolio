@@ -1,5 +1,5 @@
 import { Code, FileText } from "lucide-react";
-import Image from "next/image";
+import ProjectImage from "@/components/projects/project-image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -111,7 +111,7 @@ export default async function Project({ params }: ProjectPageProps) {
                         href={siteConfig.links.github}
                         className="flex items-center space-x-2 text-sm"
                     >
-                        <Image
+                        <ProjectImage
                             src={profileImg}
                             alt={"naman"}
                             width={42}
@@ -129,7 +129,7 @@ export default async function Project({ params }: ProjectPageProps) {
                 </div>
             </div>
 
-            {project.media.length > 0 ? <ProjectGallery key={`${project.id}:${project.media.map(item => item.id).join(",")}`} items={project.media} projectName={project.companyName} /> : <Image
+            {project.media.length > 0 ? <ProjectGallery key={`${project.id}:${project.media.map(item => item.id).join(",")}`} items={project.media} projectName={project.companyName} /> : <ProjectImage
                 src={project.companyLogoImg}
                 alt={project.companyName}
                 width={720}
@@ -175,7 +175,7 @@ export default async function Project({ params }: ProjectPageProps) {
                                 {quality.status && (
                                     <li>
                                         <Link href={quality.status.href} target="_blank" rel="noreferrer" className="block rounded-sm focus-visible:ring-2 focus-visible:ring-ring">
-                                            <Image src={quality.status.image} alt={quality.status.label} width={145} height={20} unoptimized className="h-5 w-auto" />
+                                            <ProjectImage src={quality.status.image} alt={quality.status.label} width={145} height={20} unoptimized className="h-5 w-auto" />
                                         </Link>
                                     </li>
                                 )}
@@ -337,7 +337,7 @@ export default async function Project({ params }: ProjectPageProps) {
                             <div>
                                 <p>{page.description}</p>
                                 {page.imgArr.map((img, ind) => (
-                                    <Image
+                                    <ProjectImage
                                         src={img}
                                         key={ind}
                                         alt={img}

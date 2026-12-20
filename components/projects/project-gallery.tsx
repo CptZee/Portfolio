@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ProjectImage from "@/components/projects/project-image";
 import { useId, useRef, useState } from "react";
 import { Captions, ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -32,7 +32,7 @@ export function ProjectGallery({ items, projectName }: { items: ProjectMedia[]; 
                 <div>
                     <div className="relative min-w-0 overflow-hidden">
                         {active.kind === "image" ? (
-                            <Image
+                            <ProjectImage
                                 src={active.source}
                                 alt={active.alt}
                                 width={inDialog ? 1920 : 1200}
@@ -74,7 +74,7 @@ export function ProjectGallery({ items, projectName }: { items: ProjectMedia[]; 
                                 className={`relative aspect-video w-20 overflow-hidden rounded-md border-2 bg-muted sm:w-24 ${selected === index ? "border-primary" : "border-transparent hover:border-border"}`}
                             >
                                 {(item.kind === "image" || item.poster) && (
-                                    <Image src={item.kind === "image" ? item.source : item.poster!} alt="" width={160} height={90} className="h-full w-full object-cover" sizes="(min-width: 640px) 96px, 80px" />
+                                    <ProjectImage src={item.kind === "image" ? item.source : item.poster!} alt="" width={160} height={90} className="h-full w-full object-cover" sizes="(min-width: 640px) 96px, 80px" />
                                 )}
                                 {item.kind !== "image" && <span className="absolute inset-0 flex items-center justify-center bg-black/20"><Play aria-hidden="true" className="h-5 w-5 fill-white text-white" /></span>}
                             </button>
