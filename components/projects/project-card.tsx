@@ -5,7 +5,6 @@ import { Icons } from "../common/icons";
 import { Button } from "@/components/ui/button";
 import ChipContainer from "@/components/ui/chip-container";
 import { projectHighlights } from "@/constants/ProjectHighlights";
-import { projectDestinations } from "@/constants/ProjectDestinations";
 import type { ProjectInterface } from "@/types/portfolio";
 import { WobbleCard } from "@/components/ui/wobble-card";
 import { GlowingEffect } from "@/components/ui/glowing-effect";
@@ -17,7 +16,6 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
     const highlight = projectHighlights[project.id];
-    const destinations = projectDestinations[project.id];
 
     return (
         <div className="relative p-6 w-full bg-background border border-border rounded-lg h-full flex flex-col">
@@ -64,21 +62,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 <div className="flex gap-2 flex-wrap">
                     <ChipContainer textArr={project.category} />
                 </div>
-                {destinations?.repository && (
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium">
-                        <a href={destinations.repository} target="_blank" rel="noreferrer"
-                            aria-label={`View ${project.companyName} repository on GitHub`}
-                            className="inline-flex items-center gap-1.5 py-2 underline-offset-4 hover:underline">
-                            <Icons.gitHub aria-hidden="true" className="size-4" /> GitHub
-                        </a>
-                        {destinations.demo && (
-                            <a href={destinations.demo.href} target="_blank" rel="noreferrer"
-                                className="inline-flex items-center gap-1.5 py-2 underline-offset-4 hover:underline">
-                                <Icons.externalLink aria-hidden="true" className="size-4" /> {destinations.demo.label}
-                            </a>
-                        )}
-                    </div>
-                )}
                 <Button asChild className="mt-auto h-auto min-h-10 w-full whitespace-normal text-center sm:w-fit">
                     <Link href={`/projects/${project.id}`}>
                         Explore {project.companyName}
