@@ -31,26 +31,26 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <ClientPageWrapper>
-      <section className="relative w-screen h-screen overflow-hidden flex items-center -ml-[calc(50vw-50%)]">
+      <section className="relative w-screen min-h-[calc(100svh-5rem)] py-6 md:min-h-screen md:py-24 overflow-hidden flex items-center -ml-[calc(50vw-50%)]">
         {/* Background */}
         <div className="absolute inset-0 z-0">
           <AnimatedHero />
         </div>
-        <div className="container relative z-10 flex max-w-[64rem] flex-col items-center gap-4 text-center">
-          <div className="container flex max-w-[64rem] flex-col items-center gap-4 text-center -mt-20">
+        <div className="relative z-10 mx-auto w-full max-w-[64rem] px-5 md:px-8">
+          <div className="flex flex-col items-center gap-3 text-center md:-mt-20 md:gap-4 md:px-8">
             <Image
               src={profileImg}
               height={100}
               width={100}
               sizes="(max-width: 480px) 60vw, 256px"
-              className="bg-primary rounded-full mb-0 h-auto md:mb-2 w-[60%] max-w-[16rem] border-8 border-primary"
+              className="h-auto w-[clamp(7rem,19svh,10rem)] rounded-full border-4 border-primary bg-primary md:mb-2 md:w-[60%] md:max-w-[16rem] md:border-8"
               alt="Aaron James R. Mission - Software Engineer"
               priority
             />
             <AnimatedText
               as="h1"
               delay={0.2}
-              className="font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl"
+              className="text-balance font-heading text-3xl sm:text-5xl md:text-6xl lg:text-7xl"
             >
               Aaron James R. Mission
             </AnimatedText>
@@ -61,13 +61,13 @@ export default function Home() {
             >
               Software Engineer
             </AnimatedText>
-            <div className="mt-4 max-w-[42rem] text-center">
-              <p className="leading-normal text-muted-foreground text-sm sm:text-base">
+            <div className="max-w-[42rem] text-center md:mt-4">
+              <p className="text-sm leading-normal text-foreground/85 sm:text-base md:text-muted-foreground">
                 I build backend systems and full-stack web applications, and develop gameplay systems in C# and Unity. My work spans enterprise workflows, seller tools with PostgreSQL, and quest progression for a commercial game.
               </p>
             </div>
 
-            <div className="flex flex-col mt-10 items-center justify-center sm:flex-row sm:space-x-4 gap-3">
+            <div className="mt-2 flex flex-col items-center justify-center gap-3 max-sm:[&_a]:w-48 sm:flex-row sm:space-x-4 md:mt-10">
               <AnimatedText delay={0.6}>
                 <a
                   href={siteConfig.resumePath}
@@ -94,7 +94,7 @@ export default function Home() {
               </AnimatedText>
             </div>
             <AnimatedText delay={1.2}>
-              <Icons.chevronDown className="h-6 w-6 mt-10" />
+              <Icons.chevronDown className="hidden h-6 w-6 md:mt-10 md:block" />
             </AnimatedText>
           </div>
         </div>
