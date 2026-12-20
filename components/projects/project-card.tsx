@@ -1,3 +1,4 @@
+import ProjectLinks from "@/components/projects/project-links";
 import ProjectImage from "@/components/projects/project-image";
 import Link from "next/link";
 
@@ -62,6 +63,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 <div className="flex gap-2 flex-wrap">
                     <ChipContainer textArr={project.category} />
                 </div>
+                <ProjectLinks project={project} />
                 <Link href={`/projects/${project.id}`} className="mt-auto">
                     <Button variant={"default"} className="mt-2 w-full sm:w-auto">
                         Read more
