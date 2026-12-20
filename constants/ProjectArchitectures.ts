@@ -6,6 +6,10 @@ interface ProjectArchitecture {
 }
 
 const projectArchitectures: Readonly<Record<string, ProjectArchitecture | undefined>> = {
+    cielata: {
+        stages: ["Movie or episode selection in egui", "Sources from enabled add-ons", "Smart Play ranking or manual selection", "Playback through libmpv"],
+        branches: ["Local profile and resume position", "Optional watch party sync"],
+    },
     "sellers-notebook": {
         stages: ["Next.js notebook workspace", "Authenticated API routes", "Notebook and business logic"],
         branches: ["Neon PostgreSQL records", "Private attachments and live sync"],

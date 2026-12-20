@@ -12,6 +12,14 @@ const laravelStack = (interfaceWork: string, workflow: string, records: string) 
 });
 
 const technologyDecisions: Readonly<Record<string, Readonly<Record<string, string>> | undefined>> = {
+    cielata: {
+        Rust: "Rust enums and ownership rules help keep playback state and background work separate as viewers switch titles.",
+        egui: "The catalog, player controls and settings share one Rust interface that supports mouse, keyboard and gamepad navigation.",
+        eframe: "eframe manages the native window, input events and rendering loop for the Windows app.",
+        Tokio: "Tokio lets a download respond to cancellation or a timeout while network work is still in progress.",
+        libmpv: "libmpv handles decoding, seeking and subtitle playback so Cielata can focus on the controls and viewing experience.",
+        "OpenAI Codex": "I used Codex as a coding assistant during development and to help produce the feature video shown in the gallery.",
+    },
     "sellers-notebook": {
         "Next.js": "Keep the notebook interface and authenticated API routes in one application so both use the same session and business logic.",
         React: "Build the notebook around interactive views so sellers can enter sales, review stock, and move between workflows without leaving the workspace.",

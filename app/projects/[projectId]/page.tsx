@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Code, FileText } from "lucide-react";
-import Image from "next/image";
+import ProjectImage from "@/components/projects/project-image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -125,7 +125,7 @@ export default async function Project({ params, searchParams }: ProjectPageProps
                         href={siteConfig.links.github}
                         className="flex items-center space-x-2 text-sm"
                     >
-                        <Image
+                        <ProjectImage
                             src={profileImg}
                             alt=""
                             width={42}
@@ -143,7 +143,7 @@ export default async function Project({ params, searchParams }: ProjectPageProps
                 </div>
             </div>
 
-            {project.media.length > 0 ? <ProjectGallery key={`${project.id}:${project.media.map(item => item.id).join(",")}`} items={project.media} projectName={project.companyName} /> : <Image
+            {project.media.length > 0 ? <ProjectGallery key={`${project.id}:${project.media.map(item => item.id).join(",")}`} items={project.media} projectName={project.companyName} /> : <ProjectImage
                 src={project.companyLogoImg}
                 alt={project.companyName}
                 width={720}
@@ -189,7 +189,7 @@ export default async function Project({ params, searchParams }: ProjectPageProps
                                 {quality.status && (
                                     <li>
                                         <Link href={quality.status.href} target="_blank" rel="noreferrer" className="block rounded-sm focus-visible:ring-2 focus-visible:ring-ring">
-                                            <Image src={quality.status.image} alt={quality.status.label} width={145} height={20} unoptimized className="h-5 w-auto" />
+                                            <ProjectImage src={quality.status.image} alt={quality.status.label} width={145} height={20} unoptimized className="h-5 w-auto" />
                                         </Link>
                                     </li>
                                 )}
@@ -285,7 +285,9 @@ export default async function Project({ params, searchParams }: ProjectPageProps
                                     <li key={title} className={cn("group", timestamp && "sm:grid sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-x-4")}>
                                         {timestamp && (
                                             <time dateTime={timestamp} className="block border-l border-border pb-1 pl-5 text-xs leading-5 text-muted-foreground sm:border-0 sm:pl-0 sm:text-right">
-                                                {milestoneTimestampFormat.format(new Date(timestamp))} (Manila time)
+                                                {timestamp.length === 10
+                                                    ? timelineDateFormat.format(new Date(timestamp))
+                                                    : `${milestoneTimestampFormat.format(new Date(timestamp))} (Manila time)`}
                                             </time>
                                         )}
                                         <div className="relative min-w-0 border-l border-border pb-6 pl-5 group-last:border-transparent group-last:pb-0">
@@ -314,7 +316,7 @@ export default async function Project({ params, searchParams }: ProjectPageProps
                             <div>
                                 <p>{page.description}</p>
                                 {page.imgArr.map((img, ind) => (
-                                    <Image
+                                    <ProjectImage
                                         src={img}
                                         key={ind}
                                         alt={`${page.title} screenshot ${ind + 1}`}

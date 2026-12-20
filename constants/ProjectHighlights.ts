@@ -5,6 +5,15 @@ interface ProjectHighlight {
 }
 
 export const projectHighlights: Readonly<Record<string, ProjectHighlight | undefined>> = {
+    cielata: {
+        specialization: "Windows media playback with Rust, egui and libmpv · Built with OpenAI Codex",
+        accomplishment: "Built Smart Play to choose a source that fits the viewer’s preferences and try up to two alternatives if playback stalls. Added synchronized watch parties with private chat.",
+        engineeringPractices: [
+            "Kept watchlists, viewing progress and playback preferences separate for each local profile.",
+            "Used source fingerprints to find the previous stream when a viewer resumes a title.",
+            "Limited timeline previews to 180 thumbnails per source. In low-data mode, the player only previews scenes the viewer has already played.",
+        ],
+    },
     "fallen-tear": {
         specialization: "Unity and C# gameplay systems",
         accomplishment: "Built quest progression logic, scripted gameplay sequences, and development tools using Unity and C#.",

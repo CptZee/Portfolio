@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ProjectImage from "@/components/projects/project-image";
 import Link from "next/link";
 
 import { Icons } from "../common/icons";
@@ -27,7 +27,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 inactiveZone={0.01}
             />
             <WobbleCard className="relative w-full h-[200px] flex-shrink-0">
-                <Image
+                <ProjectImage
                     className="rounded-lg border border-border object-cover"
                     src={project.companyLogoImg}
                     alt=""
