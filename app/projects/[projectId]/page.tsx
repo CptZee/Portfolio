@@ -308,7 +308,9 @@ export default async function Project({ params }: ProjectPageProps) {
                                     <li key={title} className={cn("group", timestamp && "sm:grid sm:grid-cols-[8.5rem_minmax(0,1fr)] sm:gap-x-4")}>
                                         {timestamp && (
                                             <time dateTime={timestamp} className="block border-l border-border pb-1 pl-5 text-xs leading-5 text-muted-foreground sm:border-0 sm:pl-0 sm:text-right">
-                                                {milestoneTimestampFormat.format(new Date(timestamp))} (Manila time)
+                                                {timestamp.length === 10
+                                                    ? timelineDateFormat.format(new Date(timestamp))
+                                                    : `${milestoneTimestampFormat.format(new Date(timestamp))} (Manila time)`}
                                             </time>
                                         )}
                                         <div className="relative min-w-0 border-l border-border pb-6 pl-5 group-last:border-transparent group-last:pb-0">

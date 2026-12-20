@@ -5,6 +5,15 @@ interface ProjectMilestone {
 }
 
 const projectMilestones: Readonly<Record<string, readonly ProjectMilestone[] | undefined>> = {
+    cielata: [
+        { timestamp: "2026-12-15", title: "Project setup", description: "I created the Cielata workspace for a Windows media player." },
+        { timestamp: "2026-12-16", title: "Player and backend setup", description: "I set up the playback library and the backend project. Both were in place before the first Git checkpoint." },
+        { timestamp: "2026-12-17", title: "Smart Play and playback recovery", description: "I added automatic source selection, recovery after playback errors, timeline previews and a TV layout." },
+        { timestamp: "2026-12-18T02:38:14+08:00", title: "Watch parties and subtitles", description: "I integrated watch parties, added support for importing Stremio add-ons and made the player remember subtitle choices." },
+        { timestamp: "2026-12-18T23:00:11+08:00", title: "Version 0.4.0 preparation", description: "I prepared the Windows package with updated discovery tools, private playback and optional Discord activity sharing." },
+        { timestamp: "2026-12-19", title: "Catalog navigation", description: "I refined the search field so it could expand without shifting the surrounding controls." },
+        { timestamp: "2026-12-20", title: "Discord activity updates", description: "I worked on showing playback timing and pause status in Discord for viewers who enable sharing." },
+    ],
     "sellers-notebook": [
         { title: "Notebook foundation", description: "The earliest recorded checkpoint includes the web application, finance calculations, and tests for those calculations.", timestamp: "2026-11-05T04:22:37Z" },
         { title: "Core notebook and subscription setup", description: "Brought inventory, orders, expenses, and supplier purchasing into the notebook alongside private account setup, attachments, and subscription billing.", timestamp: "2026-11-07T13:44:33Z" },
