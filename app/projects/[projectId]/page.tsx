@@ -1,5 +1,3 @@
-import ProjectLinks from "@/components/projects/project-links";
-import { projectDestinations } from "@/constants/ProjectDestinations";
 import { Code, FileText } from "lucide-react";
 import ProjectImage from "@/components/projects/project-image";
 import Link from "next/link";
@@ -54,16 +52,15 @@ export default async function Project({ params }: ProjectPageProps) {
     const practices = highlight?.engineeringPractices ?? [];
     const architecture = getProjectArchitecture(project.id);
     const technologies = architecture?.technologies ?? project.techStack;
-    const repository = projectDestinations[project.id]?.repository ?? project.githubLink;
     const tags = [...new Set([...project.category, ...technologies])];
-    const evidence = getProjectEngineeringEvidence(repository);
+    const evidence = getProjectEngineeringEvidence(project.githubLink);
     const quality = getProjectQuality(project.id);
     const decision = getProjectDecision(project.id);
     const technologyDecisions = getTechnologyDecisions(project.id, technologies);
     const hasQuality = Boolean(quality.status || quality.labels.length);
     const showTimeline = project.id !== "fallen-tear";
     const showTechnical = project.id !== "fallen-tear"
-        && Boolean(architecture || decision || practices.length || evidence || repository || hasQuality);
+        && Boolean(architecture || decision || practices.length || evidence || project.githubLink || hasQuality);
     const tabCount = 1 + Number(Boolean(highlight)) + Number(showTechnical) + Number(showTimeline);
     const startDate = project.startDate.toISOString().slice(0, 10);
     const endDate = project.endDate.toISOString().slice(0, 10);
@@ -88,32 +85,25 @@ export default async function Project({ params }: ProjectPageProps) {
                 >
                     {formatDateFromObj(project.startDate)}
                 </time>
-                {projectDestinations[project.id] ? (
-                    <>
-                        <h1 className="mt-2 font-heading text-4xl leading-tight lg:text-5xl">{project.companyName}</h1>
-                        <ProjectLinks project={project} />
-                    </>
-                ) : (
-                    <h1 className="flex items-center justify-between mt-2 font-heading text-4xl leading-tight lg:text-5xl">
-                        {project.companyName}
-                        <div className="flex items-center">
-                            {repository && (
-                                <CustomTooltip text="Link to the source code.">
-                                    <Link href={repository} target="_blank">
-                                        <Icons.gitHub className="w-6 ml-4 text-muted-foreground hover:text-foreground" />
-                                    </Link>
-                                </CustomTooltip>
-                            )}
-                            {project.websiteLink && (
-                                <CustomTooltip text="Please note that some project links may be temporarily unavailable.">
-                                    <Link href={project.websiteLink} target="_blank">
-                                        <Icons.externalLink className="w-6 ml-4 text-muted-foreground hover:text-foreground " />
-                                    </Link>
-                                </CustomTooltip>
-                            )}
-                        </div>
-                    </h1>
-                )}
+                <h1 className="flex items-center justify-between mt-2 font-heading text-4xl leading-tight lg:text-5xl">
+                    {project.companyName}
+                    <div className="flex items-center">
+                        {project.githubLink && (
+                            <CustomTooltip text="Link to the source code.">
+                                <Link href={project.githubLink} target="_blank">
+                                    <Icons.gitHub className="w-6 ml-4 text-muted-foreground hover:text-foreground" />
+                                </Link>
+                            </CustomTooltip>
+                        )}
+                        {project.websiteLink && (
+                            <CustomTooltip text="Please note that some project links may be temporarily unavailable.">
+                                <Link href={project.websiteLink} target="_blank">
+                                    <Icons.externalLink className="w-6 ml-4 text-muted-foreground hover:text-foreground " />
+                                </Link>
+                            </CustomTooltip>
+                        )}
+                    </div>
+                </h1>
                 <ChipContainer textArr={tags} />
                 {project.badges.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{project.badges.map(badge => <span key={badge} className="rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground">{badge}</span>)}</div>}
                 <div className="mt-4 flex space-x-4">
@@ -272,14 +262,14 @@ export default async function Project({ params }: ProjectPageProps) {
                         </section>
                     )}
 
-                    {(evidence || repository) && (
+                    {(evidence || project.githubLink) && (
                         <section className="mt-5 border-t border-border pt-5">
                             <h3 className="text-sm font-semibold">Technical evidence</h3>
                             {evidence && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{evidence.summary}</p>}
                             <ul className="mt-3 flex flex-wrap gap-2">
-                                {repository && (
+                                {project.githubLink && (
                                     <li>
-                                        <Link href={repository} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2 bg-transparent")}>
+                                        <Link href={project.githubLink} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2 bg-transparent")}>
                                             <Icons.gitHub aria-hidden="true" className="size-4" />
                                             Source code
                                         </Link>
