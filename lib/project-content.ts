@@ -6,6 +6,7 @@ export interface ProjectRow {
     short_description: string; website_url: string | null; github_url: string | null;
     technologies: string[]; start_date: string | Date; end_date: string | Date;
     cover_asset: string; description_paragraphs: string[]; description_bullets: string[]; sort_order: number;
+    specialization: string | null; accomplishment: string | null; engineering_practices: string[];
     badges: string[]; is_flagship: boolean; flagship_rank: number;
 }
 
@@ -19,7 +20,7 @@ export interface ProjectPageRow {
 }
 
 // Shared by the initial read and sealed live query so both produce identical rows.
-export const projectColumns = "id, project_type, company_name, categories, short_description, website_url, github_url, technologies, start_date, end_date, cover_asset, description_paragraphs, description_bullets, sort_order, badges, is_flagship, flagship_rank";
+export const projectColumns = "id, project_type, company_name, categories, short_description, website_url, github_url, technologies, start_date, end_date, cover_asset, description_paragraphs, description_bullets, sort_order, badges, is_flagship, flagship_rank, specialization, accomplishment, engineering_practices";
 
 const imagePath = z.string().refine(value => value.startsWith("/") && !value.startsWith("//") || /^https:\/\//.test(value), "Use a local path or HTTPS asset URL.");
 const projectSchema = z.object({
@@ -27,6 +28,7 @@ const projectSchema = z.object({
     type: z.enum(["Personal", "Professional"]),
     companyName: z.string().min(1),
     category: z.array(z.enum(["Full Stack", "Frontend", "Backend", "UI/UX", "Web Dev", "Mobile Dev", "Game Dev", "Window App", "E-Commerce"])),
+    specialization: z.string().nullable(), accomplishment: z.string().nullable(), engineeringPractices: z.array(z.string()),
     shortDescription: z.string(),
     websiteLink: z.string().url().or(z.literal("")).optional(),
     githubLink: z.string().url().or(z.literal("")).optional(),
@@ -43,6 +45,7 @@ export function decodeProjects(rows: readonly ProjectRow[], storageBase: string,
         ? `${storageBase}/${value.slice(8).split("/").map(encodeURIComponent).join("/")}` : value;
     return [...rows].sort((a, b) => Number(b.is_flagship) - Number(a.is_flagship) || (a.is_flagship && b.is_flagship ? a.flagship_rank - b.flagship_rank : 0) || a.sort_order - b.sort_order || a.id.localeCompare(b.id)).map(row => {
         return projectSchema.parse({ id: row.id, type: row.project_type, companyName: row.company_name,
+            specialization: row.specialization, accomplishment: row.accomplishment, engineeringPractices: row.engineering_practices,
             category: row.categories, shortDescription: row.short_description,
             websiteLink: row.website_url ?? undefined, githubLink: row.github_url ?? undefined,
             techStack: row.technologies, startDate: row.start_date, endDate: row.end_date,

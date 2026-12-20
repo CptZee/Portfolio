@@ -5,6 +5,9 @@ export interface ProjectInterface {
     type: ValidExpType;
     companyName: string;
     category: ValidCategory[];
+    specialization: string | null;
+    accomplishment: string | null;
+    engineeringPractices: string[];
     shortDescription: string;
     websiteLink?: string;
     githubLink?: string;

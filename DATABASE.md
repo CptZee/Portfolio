@@ -6,7 +6,7 @@ Postgres stores structured portfolio data, a public object-storage bucket stores
 
 | Table | Editable content columns |
 | --- | --- |
-| `portfolio_projects` | `project_type`, `company_name`, `categories`, `short_description`, `website_url`, `github_url`, `technologies`, `start_date`, `end_date`, `cover_asset`, `description_paragraphs`, `description_bullets` |
+| `portfolio_projects` | `project_type`, `company_name`, `categories`, `short_description`, `website_url`, `github_url`, `technologies`, `start_date`, `end_date`, `cover_asset`, `specialization`, `accomplishment`, `engineering_practices`, `description_paragraphs`, `description_bullets` |
 | `portfolio_project_pages` | `project_id`, `title`, `description`, `image_assets`, `sort_order` |
 | `portfolio_project_media` | `project_id`, `media_type`, `asset_url`, `poster_asset`, `alt_text`, `caption`, `sort_order`, `published` |
 | `portfolio_experiences` | `position`, `company`, `location`, `start_date`, `end_date`, `description_paragraphs`, `achievements`, `skills`, `company_url`, `logo_asset` |

@@ -12,7 +12,6 @@ import CustomTooltip from "@/components/ui/custom-tooltip";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getProject } from "@/lib/projects";
 import { ProjectGallery } from "@/components/projects/project-gallery";
-import { projectHighlights } from "@/constants/ProjectHighlights";
 import { getProjectArchitecture } from "@/constants/ProjectArchitectures";
 import { getProjectEngineeringEvidence } from "@/constants/ProjectEngineeringEvidence";
 import { getProjectMilestones } from "@/constants/ProjectMilestones";
@@ -48,8 +47,7 @@ export default async function Project({ params }: ProjectPageProps) {
     if (!project) {
         redirect("/projects");
     }
-    const highlight = projectHighlights[project.id];
-    const practices = highlight?.engineeringPractices ?? [];
+    const practices = project.engineeringPractices;
     const architecture = getProjectArchitecture(project.id);
     const technologies = architecture?.technologies ?? project.techStack;
     const tags = [...new Set([...project.category, ...technologies])];
@@ -61,7 +59,7 @@ export default async function Project({ params }: ProjectPageProps) {
     const showTimeline = project.id !== "fallen-tear";
     const showTechnical = project.id !== "fallen-tear"
         && Boolean(architecture || decision || practices.length || evidence || project.githubLink || hasQuality);
-    const tabCount = 1 + Number(Boolean(highlight)) + Number(showTechnical) + Number(showTimeline);
+    const tabCount = 1 + Number(Boolean(project.accomplishment)) + Number(showTechnical) + Number(showTimeline);
     const startDate = project.startDate.toISOString().slice(0, 10);
     const endDate = project.endDate.toISOString().slice(0, 10);
     const milestones = getProjectMilestones(project.id);
@@ -149,7 +147,7 @@ export default async function Project({ params }: ProjectPageProps) {
                     )}
                 >
                     <TabsTrigger value="description" className="whitespace-normal px-1.5 text-xs sm:text-sm">Description</TabsTrigger>
-                    {highlight && <TabsTrigger value="accomplishments" className="whitespace-normal px-1.5 text-xs sm:text-sm">Accomplishments</TabsTrigger>}
+                    {project.accomplishment && <TabsTrigger value="accomplishments" className="whitespace-normal px-1.5 text-xs sm:text-sm">Accomplishments</TabsTrigger>}
                     {showTechnical && <TabsTrigger value="technical" className="whitespace-normal px-1.5 text-xs sm:text-sm">Technical Overview</TabsTrigger>}
                     {showTimeline && <TabsTrigger value="timeline" className="whitespace-normal px-1.5 text-xs sm:text-sm">Timeline</TabsTrigger>}
                 </TabsList>
@@ -161,9 +159,9 @@ export default async function Project({ params }: ProjectPageProps) {
                     />
                 </TabsContent>
 
-                {highlight && (
+                {project.accomplishment && (
                     <TabsContent value="accomplishments" className="m-0 p-5 sm:p-6">
-                        <p className="leading-relaxed">{highlight.accomplishment}</p>
+                        <p className="leading-relaxed">{project.accomplishment}</p>
                     </TabsContent>
                 )}
 
