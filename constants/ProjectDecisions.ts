@@ -20,6 +20,14 @@ const laravelStack = (interfaceWork: string, workflow: string, records: string) 
 });
 
 const technologyDecisions: Readonly<Record<string, Readonly<Record<string, string>> | undefined>> = {
+    cielata: {
+        Rust: "Rust enums and ownership rules help keep playback state and background work separate as viewers switch titles.",
+        egui: "The catalog, player controls and settings share one Rust interface that supports mouse, keyboard and gamepad navigation.",
+        eframe: "eframe manages the native window, input events and rendering loop for the Windows app.",
+        Tokio: "Tokio lets a download respond to cancellation or a timeout while network work is still in progress.",
+        libmpv: "libmpv handles decoding, seeking and subtitle playback so Cielata can focus on the controls and viewing experience.",
+        "OpenAI Codex": "I used Codex as a coding assistant during development and to help produce the feature video shown in the gallery.",
+    },
     "sellers-notebook": {
         "Next.js": "Keep the notebook interface and authenticated API routes in one application so both use the same session and business logic.",
         React: "Build the notebook around interactive views so sellers can enter sales, review stock, and move between workflows without leaving the workspace.",
@@ -82,6 +90,17 @@ export function getTechnologyDecisions(projectId: string, technologies: readonly
 }
 
 const projectDecisions: Readonly<Record<string, ProjectDecision | undefined>> = {
+    cielata: {
+        title: "Recovering playback without repeating a failed source",
+        problem: "A source can match the viewer’s preferences and still fail to start. A replacement might use more data or switch to a different cut of the film.",
+        decision: "During solo playback, keep the viewer’s filters and connection type when looking for a replacement. Leave manual selection available.",
+        implementation: [
+            "Rank eligible sources using playback history, language, quality and availability.",
+            "When automatic recovery is enabled, check for a playback error, 35 seconds waiting for startup or 15 seconds of buffering.",
+            "Exclude sources already tried and stop after two alternatives. Keep automatic switching off during watch parties so viewers stay on the same cut.",
+        ],
+        verification: "Rust tests use sample sources to check that Smart Play honors the previous selection, excludes failed candidates and returns no match when every eligible source has been tried.",
+    },
     "sellers-notebook": {
         title: "Keeping order and inventory records consistent",
         problem: "A seller can submit a sale using stock or prices that another session has already changed. Saving the order and adjusting stock independently could leave the notebook inconsistent.",
