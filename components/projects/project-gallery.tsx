@@ -1,7 +1,7 @@
 "use client";
 
 import ProjectImage from "@/components/projects/project-image";
-import { useId, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 import { Captions, ChevronLeft, ChevronRight, Expand, Play, X } from "lucide-react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { getEmbedUrl } from "@/lib/project-media";
@@ -16,6 +16,14 @@ export function ProjectGallery({ items, projectName }: { items: ProjectMedia[]; 
     const [showCaption, setShowCaption] = useState(true);
     const captionId = useId();
     const closeViewerRef = useRef<HTMLButtonElement>(null);
+
+    const centerPreview = useCallback((preview: HTMLButtonElement | null) => {
+        const strip = preview?.parentElement;
+        if (!preview || !strip) return;
+        strip.scrollTo({
+            left: preview.offsetLeft - (strip.clientWidth - preview.offsetWidth) / 2,
+        });
+    }, []);
 
     if (!items.length) return null;
     const active = items[selected] ?? items[0];
@@ -52,29 +60,28 @@ export function ProjectGallery({ items, projectName }: { items: ProjectMedia[]; 
                         {!inDialog && active.kind === "image" && (
                             <button type="button" tabIndex={-1} aria-label="Open image in viewer" onClick={() => setEnlarged(true)} className="absolute inset-0 cursor-zoom-in" />
                         )}
-                        <p
-                            id={currentCaptionId}
-                            hidden={!showCaption}
-                            aria-live="polite"
-                            tabIndex={0}
-                            onClick={event => event.currentTarget.focus()}
-                            className={`project-gallery-caption absolute left-2 w-fit max-w-[calc(100%-1rem)] rounded-md px-3 py-1.5 text-xs leading-snug transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white motion-reduce:transition-none sm:text-sm ${active.kind === "image" ? "bottom-2" : "bottom-14"}`}
-                        >
-                            {active.caption || active.alt}
-                        </p>
                     </div>
-                    <div role="group" aria-label="Choose project media" className="flex flex-wrap gap-2 border-t border-border bg-card p-2">
+                    <p
+                        id={currentCaptionId}
+                        hidden={!showCaption}
+                        aria-live="polite"
+                        className="border-t border-border bg-card px-3 py-2 text-sm leading-5 text-muted-foreground [overflow-wrap:anywhere]"
+                    >
+                        {active.caption || active.alt}
+                    </p>
+                    <div role="group" aria-roledescription="carousel" aria-label="Choose project media" className="relative flex min-w-0 snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain motion-safe:scroll-smooth [scrollbar-width:thin] border-t border-border bg-card p-2">
                         {items.map((item, index) => (
                             <button
                                 key={item.id}
+                                ref={selected === index ? centerPreview : undefined}
                                 type="button"
                                 onClick={() => select(index)}
                                 aria-label={`Show ${item.kind === "image" ? "image" : "video"}: ${item.alt}`}
                                 aria-pressed={selected === index}
-                                className={`relative aspect-video w-20 overflow-hidden rounded-md border-2 bg-muted sm:w-24 ${selected === index ? "border-primary" : "border-transparent hover:border-border"}`}
+                                className={`relative aspect-video w-24 shrink-0 snap-center overflow-hidden rounded-md border-2 sm:w-32 bg-muted ${selected === index ? "border-primary" : "border-transparent hover:border-border"}`}
                             >
                                 {(item.kind === "image" || item.poster) && (
-                                    <ProjectImage src={item.kind === "image" ? item.source : item.poster!} alt="" width={160} height={90} className="h-full w-full object-cover" sizes="(min-width: 640px) 96px, 80px" />
+                                    <ProjectImage src={item.kind === "image" ? item.source : item.poster!} alt="" width={160} height={90} className="h-full w-full object-cover" sizes="(min-width: 640px) 128px, 96px" />
                                 )}
                                 {item.kind !== "image" && <span className="absolute inset-0 flex items-center justify-center bg-black/20"><Play aria-hidden="true" className="h-5 w-5 fill-white text-white" /></span>}
                             </button>
