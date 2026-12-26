@@ -21,7 +21,7 @@ import { siteConfig } from "@/constants/Site";
 import { cn, formatDateFromObj } from "@/lib/utils";
 import profileImg from "@/public/profile-img.png";
 
-const architectureNodeClass = "mx-auto flex min-h-16 w-full max-w-xs items-center justify-center rounded-xl border-2 border-muted-foreground/40 bg-muted px-3 py-3 font-medium sm:min-h-[4.5rem] sm:text-base";
+const architectureNodeClass = "mx-auto flex min-h-16 w-full max-w-xs items-center justify-center rounded-xl border-2 border-muted-foreground/40 bg-muted px-1.5 py-3 font-medium sm:px-3 sm:min-h-[4.5rem] sm:text-base";
 const architectureArrowClass = "relative mx-auto block h-8 w-0.5 bg-current text-muted-foreground after:absolute after:bottom-0 after:left-1/2 after:size-2 after:-translate-x-1/2 after:rotate-45 after:border-b-2 after:border-r-2 after:border-current after:content-['']";
 
 const timelineDateFormat = new Intl.DateTimeFormat("en-US", {
@@ -65,7 +65,7 @@ export default async function Project({ params }: ProjectPageProps) {
     const milestones = getProjectMilestones(project.id);
 
     return (
-        <article className="container relative max-w-3xl py-6 lg:py-10">
+        <article className="relative -mx-4 min-w-0 max-w-3xl py-6 sm:mx-auto [overflow-wrap:anywhere] sm:px-8 lg:py-10">
             <Link
                 href="/projects"
                 className={cn(
@@ -83,7 +83,7 @@ export default async function Project({ params }: ProjectPageProps) {
                 >
                     {formatDateFromObj(project.startDate)}
                 </time>
-                <h1 className="flex items-center justify-between mt-2 font-heading text-4xl leading-tight lg:text-5xl">
+                <h1 className="flex items-center justify-between gap-2 mt-2 font-heading text-3xl sm:text-4xl leading-tight lg:text-5xl">
                     {project.companyName}
                     <div className="flex items-center">
                         {project.githubLink && (
@@ -140,19 +140,19 @@ export default async function Project({ params }: ProjectPageProps) {
                 <TabsList
                     aria-label="Project details"
                     className={cn(
-                        "grid h-auto w-full rounded-b-none",
-                        tabCount === 4 && "grid-cols-2 sm:grid-cols-4",
-                        tabCount === 3 && "grid-cols-3",
+                        "grid h-auto w-full items-stretch gap-1 rounded-b-none",
+                        tabCount === 4 && "grid-cols-2 md:grid-cols-4",
+                        tabCount === 3 && "grid-cols-2 sm:grid-cols-3 max-sm:[&>button:last-child]:col-span-2",
                         tabCount === 2 && "grid-cols-2"
                     )}
                 >
-                    <TabsTrigger value="description" className="whitespace-normal px-1.5 text-xs sm:text-sm">Description</TabsTrigger>
-                    {project.accomplishment && <TabsTrigger value="accomplishments" className="whitespace-normal px-1.5 text-xs sm:text-sm">Accomplishments</TabsTrigger>}
-                    {showTechnical && <TabsTrigger value="technical" className="whitespace-normal px-1.5 text-xs sm:text-sm">Technical Overview</TabsTrigger>}
-                    {showTimeline && <TabsTrigger value="timeline" className="whitespace-normal px-1.5 text-xs sm:text-sm">Timeline</TabsTrigger>}
+                    <TabsTrigger value="description" className="min-h-11 min-w-0 whitespace-normal px-1 text-xs sm:min-h-9 sm:text-sm">Description</TabsTrigger>
+                    {project.accomplishment && <TabsTrigger value="accomplishments" className="min-h-11 min-w-0 whitespace-normal px-1 text-xs sm:min-h-9 sm:text-sm">Accomplishments</TabsTrigger>}
+                    {showTechnical && <TabsTrigger value="technical" className="min-h-11 min-w-0 whitespace-normal px-1 text-xs sm:min-h-9 sm:text-sm">Technical Overview</TabsTrigger>}
+                    {showTimeline && <TabsTrigger value="timeline" className="min-h-11 min-w-0 whitespace-normal px-1 text-xs sm:min-h-9 sm:text-sm">Timeline</TabsTrigger>}
                 </TabsList>
 
-                <TabsContent value="description" className="m-0 p-5 sm:p-6">
+                <TabsContent value="description" className="m-0 p-4 sm:p-6">
                     <ProjectDescription
                         paragraphs={project.descriptionDetails.paragraphs}
                         bullets={project.descriptionDetails.bullets}
@@ -160,7 +160,7 @@ export default async function Project({ params }: ProjectPageProps) {
                 </TabsContent>
 
                 {project.accomplishment && (
-                    <TabsContent value="accomplishments" className="m-0 p-5 sm:p-6">
+                    <TabsContent value="accomplishments" className="m-0 p-4 sm:p-6">
                         <p className="leading-relaxed">{project.accomplishment}</p>
                     </TabsContent>
                 )}
@@ -275,7 +275,7 @@ export default async function Project({ params }: ProjectPageProps) {
                                 )}
                                 {evidence?.links.map(({ label, href }) => (
                                     <li key={href}>
-                                        <Link href={href} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "gap-2 bg-transparent")}>
+                                        <Link href={href} target="_blank" rel="noreferrer" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-auto min-h-10 gap-2 whitespace-normal bg-transparent")}>
                                             <FileText aria-hidden="true" className="size-4" />
                                             {label}
                                         </Link>
@@ -286,7 +286,7 @@ export default async function Project({ params }: ProjectPageProps) {
                     )}
                 </TabsContent>}
                 {showTimeline && (
-                    <TabsContent value="timeline" className="m-0 p-5 sm:p-6">
+                    <TabsContent value="timeline" className="m-0 p-4 sm:p-6">
                         <h2 className="font-heading text-xl font-semibold">Project timeline</h2>
                         {project.id === "sellers-notebook" ? (
                             <p className="mt-1 text-sm text-muted-foreground">

@@ -15,7 +15,7 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
     return (
-        <div className="relative p-6 w-full bg-background border border-border rounded-lg h-full flex flex-col">
+        <div className="relative p-4 sm:p-6 w-full [overflow-wrap:anywhere] bg-background border border-border rounded-lg h-full flex flex-col">
             <GlowingEffect
                 spread={40}
                 glow={true}
